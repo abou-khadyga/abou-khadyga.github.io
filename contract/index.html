@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عقد إيجار إلكتروني</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2f4a2f">
+<style>
+@font-face{font-family:'Amiri Page';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/amiri-400.woff2') format('woff2')}
+@font-face{font-family:'Amiri Page';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/amiri-700.woff2') format('woff2')}
+:root{--page:#faf7ef;--ink:#22301d;--green:#2f4a2f;--deep:#2c4429;--olive:#77803f;--line:#e6e3d8;--muted:#585254;--warn:#8a4b12}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:'Noto Naskh Arabic','Segoe UI',Tahoma,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:760px;margin:0 auto;padding:18px 16px calc(126px + env(safe-area-inset-bottom))}
+.head{padding-block-end:14px;border-block-end:2px solid #dfd9c4}
+h1{margin:0;font-family:'Amiri Page','Amiri','Noto Naskh Arabic',serif;font-weight:700;font-size:clamp(26px,7.4vw,34px);line-height:1.35;color:var(--deep)}
+.sub{margin:6px 0 0;font-size:13.5px;line-height:1.8;color:var(--muted)}
+.hint{margin:10px 0 0;font-size:12.5px;line-height:1.85;color:var(--olive);background:#f2efe4;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+h2{margin:24px 0 12px;padding-inline-start:12px;border-inline-start:4px solid var(--olive);font-family:'Amiri Page','Amiri','Noto Naskh Arabic',serif;font-weight:700;font-size:21px;line-height:1.4;color:var(--deep)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 16px}
+.field{margin-block-start:12px}
+.field:first-child{margin-block-start:0}
+.field label{display:block;font-size:13px;font-weight:700;color:#3d4a37;margin-block-end:5px}
+.field .tip{font-weight:400;font-size:11.5px;color:var(--olive);margin-inline-start:4px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #ddd8c8;border-radius:11px;padding:11px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.field textarea{line-height:1.9;min-height:92px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #b9c39a;outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc{margin-block-start:10px;font-size:13px;color:var(--deep);background:#f3f6ec;border:1px dashed #cbd4b2;border-radius:11px;padding:8px 11px;line-height:1.9}
+.types{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-block-start:12px}
+.types button{min-height:56px;border:1px solid #cfd6b8;background:#fff;border-radius:14px;font:inherit;font-size:13.5px;font-weight:700;color:#3f4a2a;cursor:pointer;padding:6px 4px;line-height:1.4}
+.types button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.clause{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-block-start:12px}
+.clause .num{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:7px}
+.clause .num b{font-family:'Amiri Page','Amiri',serif;font-size:16.5px;color:var(--deep)}
+.clause .num button{border:1px solid var(--line);background:#faf7ef;border-radius:9px;font:inherit;font-size:11.5px;color:var(--muted);padding:5px 9px;cursor:pointer}
+.clause textarea{width:100%;border:1px solid #e4dfd1;border-radius:11px;padding:10px 11px;font:inherit;font-size:14.5px;line-height:1.95;color:var(--ink);background:#fffdf8;resize:vertical;min-height:104px}
+.tokens{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tokens summary{font-size:13.5px;font-weight:700;color:var(--deep);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-block-start:10px}
+.chips button{border:1px solid #cfd6b8;background:#f3f6ec;color:#3f4a2a;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(250,247,239,.98);border-top:1px solid #dfd9c4;padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+.bar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bar button{min-height:50px;border-radius:13px;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;border:1px solid var(--green)}
+.bar .primary{background:var(--green);color:#fff}
+.bar .ghost{background:#fff;color:var(--green)}
+.bar .mini{grid-column:1 / -1;min-height:34px;border:0;background:none;color:var(--muted);font-size:12.5px;font-weight:400;text-decoration:underline}
+.msg{margin:0 auto 8px;max-width:760px;font-size:12.5px;line-height:1.7;color:var(--warn);text-align:center}
+.msg:empty{display:none}
+#docwrap{display:none;padding:10px 6px 30px}
+body.preview #docwrap{display:block}
+#doc{background:#fff;color:#111;margin:0 auto;max-width:210mm;padding:16mm 14mm;box-shadow:0 2px 18px rgba(0,0,0,.12);border-radius:4px}
+#doc,#doc *{font-family:'Traditional Arabic','Amiri','Amiri Page','Noto Naskh Arabic','Scheherazade New',serif}
+#doc{direction:rtl;text-align:right;font-size:19px;line-height:1.95}
+#doc .t1{text-align:center;font-size:30px;font-weight:700;line-height:1.4;margin:0 0 2px}
+#doc .t2{text-align:center;font-size:17px;margin:0 0 4px}
+#doc .rule{border:0;border-top:2px solid #111;margin:6px 0 14px}
+#doc p{margin:0 0 7px;text-align:justify;text-justify:inter-word}
+#doc .party{margin:0 0 4px}
+#doc .lead{text-align:center;font-weight:700;font-size:22px;margin:0 0 10px}
+#doc .dc{margin:11px 0 0;background:none;border:0;border-radius:0;padding:0}
+#doc .dc h4{margin:0 0 3px;font-size:19px;font-weight:700;text-align:center;break-after:avoid;page-break-after:avoid}
+#doc .dc p{margin:0}
+#doc .sigs{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:24px;break-inside:avoid;page-break-inside:avoid}
+#doc .sigs div{border-top:1px solid #999;padding-top:10px;font-size:17px;line-height:2.1}
+#doc .sigs .who{font-weight:700;text-align:center;margin-bottom:6px}
+#doc .foot{margin-top:16px;text-align:center;font-size:14px;color:#555;border-top:1px solid #ccc;padding-top:6px}
+.pbar{display:none;position:sticky;top:0;z-index:30;background:#2f4a2f;color:#fff;padding:9px 12px}
+body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.pbar button{border:1px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:10px;font:inherit;font-size:13.5px;padding:9px 14px;cursor:pointer}
+.pbar span{font-size:13px;opacity:.9}
+@media print{
+  @page{size:A4;margin:15mm 14mm}
+  html,body{background:#fff!important}
+  .app,.bar,.pbar,.head,.hint,.tokens{display:none!important}
+  #docwrap{display:block!important;padding:0!important}
+  #doc{box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:none!important;margin:0!important;font-size:17px;line-height:1.8}
+  #doc .t1{font-size:27px}
+  #doc .dc{margin-top:8px;background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+  #doc .dc h4{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="pbar"><span>معاينة العقد</span><button type="button" id="pbarClose">رجوع للتعديل</button></div>
+<div class="app" id="app">
+  <header class="head">
+    <h1>عقد إيجار إلكتروني</h1>
+    <p class="sub">اختار نوع العقد، املا البيانات، عدّل البنود اللي تحبها، وبعدين اطبع العقد أو حمّله PDF. كل اللي تكتبه بيتحفظ على جهازك لوحده.</p>
+    <p class="hint">النص اللي بين <b>{{ }}</b> جوه البنود بيتغيّر لوحده من الحقول اللي فوق. سيب الأقواس مكانها وانت بتعدّل.</p>
+  </header>
+  <div id="form"></div>
+</div>
+<div id="docwrap"><div id="doc"></div></div>
+<div class="bar">
+  <div class="in">
+    <p class="msg" id="msg"></p>
+    <button class="primary" type="button" id="btnPrint">طباعة العقد</button>
+    <button class="ghost" type="button" id="btnPdf">تحميل PDF</button>
+    <button class="mini" type="button" id="btnPreview">معاينة العقد قبل الطباعة</button>
+  </div>
+</div>
+<script>
+/* ---------- helpers ---------- */
+var AR_D=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ad(n){ return String(n==null?'':n).replace(/[0-9]/g,function(d){return AR_D[+d];}); }
+function num(v){ var n=parseFloat(String(v).replace(/[^\d.\-]/g,'')); return isNaN(n)?0:n; }
+function fmt(n){ n=Math.round(num(n)); return ad(String(n)); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function parseD(s){ if(!s) return null; var p=String(s).split('-'); if(p.length!==3) return null; var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); return isNaN(d.getTime())?null:d; }
+function arDate(s){ var d=parseD(s); if(!d) return ''; return ad(d.getUTCDate())+' '+MONTHS[d.getUTCMonth()]+' '+ad(d.getUTCFullYear()); }
+function arDay(s){ var d=parseD(s); if(!d) return ''; return DAYS[d.getUTCDay()]; }
+function iso(d){ return d? d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2):''; }
+function addYear(s){ var d=parseD(s); if(!d) return ''; var y=d.getUTCFullYear()+1,m=d.getUTCMonth(),day=d.getUTCDate(); var t=new Date(Date.UTC(y,m,day)); if(t.getUTCMonth()!==m) t=new Date(Date.UTC(y,m+1,0)); return iso(t); }
+function monthsBetween(a,b){ var d1=parseD(a),d2=parseD(b); if(!d1||!d2) return 0; var days=Math.round((d2-d1)/86400000)+1; if(days<=0) return 0; return Math.round(days/30.4375); }
+var ONES=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+var YEARS3=['','','','ثلاث','أربع','خمس','ست','سبع','ثمان','تسع','عشر'];
+function durWord(m){
+  if(!m||m<1) return '';
+  if(m===1) return 'شهر واحد';
+  if(m===2) return 'شهران';
+  if(m<12) return (m<=10?ONES[m]:ad(m))+(m<=10?' أشهر':' شهرًا');
+  var y=Math.floor(m/12), r=m%12;
+  var ys=y===1?'سنة واحدة':y===2?'سنتان':(y<=10?YEARS3[y]+' سنوات':ad(y)+' سنة');
+  if(!r) return ys;
+  return ys+' و'+(r===1?'شهر':r===2?'شهران':(r<=10?ONES[r]+' أشهر':ad(r)+' شهرًا'));
+}
+/* ---------- number to Arabic words ---------- */
+var TEENS=['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+var TENS=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+var HUND=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+function under100(n){ if(n<10) return ONES[n]; if(n<20) return TEENS[n-10]; var t=Math.floor(n/10),o=n%10; return o?ONES[o]+' و'+TENS[t]:TENS[t]; }
+function under1000(n){ var h=Math.floor(n/100),r=n%100; if(!h) return under100(r); return r?HUND[h]+' و'+under100(r):HUND[h]; }
+function taf(v){
+  var n=Math.floor(num(v)); if(n===0) return 'صفر';
+  var out=[],m=Math.floor(n/1000000),th=Math.floor((n%1000000)/1000),r=n%1000;
+  if(m){ if(m===1) out.push('مليون'); else if(m===2) out.push('مليونان'); else if(m<=10) out.push(ONES[m]+' ملايين'); else out.push(under1000(m)+' مليونًا'); }
+  if(th){ if(th===1) out.push('ألف'); else if(th===2) out.push('ألفان'); else if(th<=10) out.push(ONES[th]+' آلاف'); else out.push(under1000(th)+' ألفًا'); }
+  if(r) out.push(under1000(r));
+  return out.join(' و');
+}
+/* ---------- contract types ---------- */
+var TYPES={
+  shop:{label:'محل تجاري', short:'محل', noun:'محل تجاري'},
+  flat:{label:'شقة سكنية', short:'شقة', noun:'شقة سكنية'},
+  house:{label:'بيت', short:'بيت', noun:'بيت'}
+};
+function sharedData(){
+  return {
+    lessorName:'محمد الحسن حميدة محمد', lessorId:'28609302301239', lessorAddr:'شدموه – إطسا – الفيوم', lessorRel:'مسلم', lessorNat:'مصري',
+    lesseeName:'عبدالله محمد عبدالعليم مبروك', lesseeId:'28910242300655', lesseeAddr:'حشمت – قبلي – إطسا – الفيوم', lesseeRel:'مسلم', lesseeNat:'مصري',
+    propAddr:'شدموه – إطسا – الفيوم – شارع أبوبكر الصديق – مركز إطسا – محافظة الفيوم', propActivity:'معرض للسيراميك', propArea:'',
+    fromDate:'2026-04-01', toDate:'2028-03-31',
+    rent:'1800', payWhen:'أول كل شهر', incAmount:'200', incFrom:'2027-04-01',
+    deposit:'', extra:'', signDate:'2026-03-29'
+  };
+}
+function shopClauses(){
+  return {
+    pre:'يمتلك الطرف الأول العقار الكائن بـ{{العنوان}} والمكون من ثلاثة طوابق، ورغبة من الطرف الثاني في تأجير {{نوع العين}} بالدور الأرضي بهذا العقار، وهو ما لقي قبولًا لدى الطرف الأول، فقد تم الاتفاق على الآتي:',
+    c1:'يعتبر التمهيد السابق جزءًا لا يتجزأ من العقد ومكملًا لبنوده ومتممًا لأحكامه.',
+    c2:'أجّر الطرف الأول (المؤجر) إلى الطرف الثاني (المستأجر) ما هو محل بالدور الأرضي بالعقار – {{العنوان}} – بقصد استعماله {{النشاط}}{{#المساحة}}، وتبلغ مساحته {{المساحة}} متر مربع{{/المساحة}}، ويستعمل استعمالًا حسنًا بدون أن يتسبب في إزعاج الآخرين.',
+    c3:'مدة الإيجار المتفق عليها هي {{المدة}}، تبدأ من {{من}} وتنتهي في {{إلى}}، وغير قابلة للتجديد، تنتهي بنهايتها دون حاجة من المؤجر إلى التنبيه على المستأجر بأي إجراء أو إنذار، على أن يعتبر العقد منتهيًا بنهاية مدته، وتعد يد المستأجر غاصبة للعين في حالة بقائه بها بعد نهاية مدته ما لم يحرر عقد جديد مكتوب.',
+    c4:'الأجرة المتفق عليها هي مبلغ {{الإيجار}} جنيه مصري ({{الإيجار بالحروف}} جنيه مصري) شهريًا، يلتزم المستأجر بدفعها مقدمًا ليد المؤجر {{موعد الدفع}}، وقد اتفق الطرفان على أنه اعتبارًا من {{تاريخ الزيادة}} تزاد القيمة الإيجارية بمبلغ {{الزيادة}} جنيه ({{الزيادة بالحروف}} جنيه مصري) لتصبح القيمة الإيجارية اعتبارًا من {{تاريخ الزيادة}} مبلغ {{الإيجار بعد الزيادة}} جنيه مصري ({{الإيجار بعد الزيادة بالحروف}} جنيه مصري).{{#التأمين}} وقد دفع الطرف الثاني للمؤجر مبلغ {{التأمين}} جنيه مصري ({{التأمين بالحروف}} جنيه مصري) كتأمين مسترد يرد له عند تسليم العين خالية من أي تلف أو مستحقات.{{/التأمين}}',
+    c5:'إذا تأخر المستأجر عن دفع الإيجار في المواعيد المحددة لمدة شهرين، يعتبر هذا العقد مفسوخًا من تلقاء نفسه دون الحاجة إلى تنبيه أو إنذار أو اللجوء للقضاء للحصول على حكم قضائي، مع احتفاظ المالك بالحق في إلزام المستأجر بدفع الأجرة المتأخرة والمصاريف، وقد قبل المستأجر بهذه الشروط، وتعتبر يد المستأجر على العين المؤجرة اعتبارًا من تحقق الشرط الفاسخ هذا بدون سند قانوني، ويلتزم بدفع مبلغ ٣٠٠٠ جنيه (ثلاثة آلاف جنيه) يوميًا مقابل انتفاعه بالوحدة المؤجرة عن كل يوم لحين تسليم العين المؤجرة للمالك اتفاقًا أو قضاءً.',
+    c6:'اتفق الطرفان على أنه في حالة مغادرة الطرف الثاني (المستأجر) البلاد أو غيابه عن الوحدة المؤجرة نهائيًا بعد انقضاء مدة العقد، يحق للطرف الأول (المؤجر) استرداد الوحدة المؤجرة دون الحاجة إلى اللجوء إلى تنبيه أو إنذار أو اللجوء للقضاء، ويعتبر هذا بمثابة موافقة كتابية من الطرف الثاني (المستأجر) على ذلك.',
+    c7:'لا يجوز للطرف الثاني (المستأجر) أن يستعمل الوحدة المؤجرة بما يتنافى مع القوانين واللوائح المعمول بها، كذلك لا يجوز تأجير العين من الباطن أو التنازل عن عقد الإيجار هذا للغير، وفي حالة التأجير من الباطن أو التنازل عن عقد الإيجار يكون عقد الإيجار هذا مفسوخًا من تلقاء نفسه دون الحاجة إلى تنبيه أو إنذار أو اللجوء للقضاء.',
+    c8:'يقر الطرف الثاني (المستأجر) بأنه المسؤول عن استخراج التراخيص اللازمة للوحدة المؤجرة بمصاريف على عاتقه، كما أنه المسؤول عن أي سداد للضرائب التجارية التي تخص النشاط والتأمينات وأي مصاريف حكومية أخرى تخص النشاط للحّي والوحدة المحلية بشدموه أو مجلس مدينة إطسا أو أي جهة حكومية أخرى.',
+    c9:'يقر الطرف الثاني (المستأجر) بتحمله استهلاك الكهرباء الخاصة بالوحدة المؤجرة.',
+    c10:'يقر الطرف الثاني (المستأجر) بأنه قد عاين الوحدة المؤجرة المعاينة التامة النافية للجهالة، وأقر بصلاحيتها للانتفاع بها على الوجه الموضح في هذا العقد، وإذا رغب المستأجر في ترك الوحدة قبل نهاية المدة المحددة يلتزم بإخطار الطرف الأول (المؤجر) قبل ذلك بثلاثة شهور.',
+    c11:'جميع ما ينفقه الطرف الثاني (المستأجر) بعد استلام الوحدة المؤجرة من دهانات أو لصق أو ديكور وخلافه لا يلزم المالك بشيء منها، ولا يحق للمستأجر أن يطلب قيمتها عند خروجه منها، بل يكون متبرعًا بها للطرف الأول (المؤجر)، ويترك العين كما استلمها. كما يلتزم المستأجر (الطرف الثاني) بعدم إجراء أي تعديل أو هدم داخل الوحدة موضوع هذا العقد، واستعمالها استعمالًا حسنًا لا يضر بالعقار، ومراعاة كافة أحكام القوانين وحقوق الآخرين بحيث لا يتسبب بإزعاج الجيران.',
+    c12:'اتفق الطرفان على أنه في حالة مخالفة الطرف الثاني (المستأجر) لأي بند من بنود هذا العقد، يعتبر العقد مفسوخًا من تلقاء نفسه دون حاجة إلى اللجوء للقضاء، ويلتزم بترك الوحدة المؤجرة فور المطالبة بذلك إذا ثبتت مخالفته، وإلا اعتبرت يده يدًا غاصبة للوحدة المؤجرة.',
+    c13:'اتفق الطرفان على أن هذا العقد محرر في ظل أحكام القانون ٤ لسنة ١٩٩٦ الصادر بتاريخ ١٩٩٦/٠١/٣٠، والمعدل بالقانون ١٦٥ لسنة ٢٠٢٥ الصادر بتاريخ ٢٠٢٥/٠٨/٠٤، وأنه خاضع لأحكام القانون المدني.',
+    c14:'تحرر هذا العقد من ثلاث صفحات عبارة عن أربعة عشر بندًا، ومن نسختين أصليتين بيد كل طرف نسخة للعمل بموجبها عند اللزوم.'
+  };
+}
+function resClauses(kind){
+  var g=kind==='house'
+    ? {kaen:'الكائن', est:'استئجاره', msahet:'مساحته'}
+    : {kaen:'الكائنة', est:'استئجارها', msahet:'مساحتها'};
+  return {
+    pre:'يمتلك الطرف الأول {{نوع العين}} '+g.kaen+' بـ{{العنوان}}{{ملحقات}}، ورغبة من الطرف الثاني في '+g.est+' للسكن، وهو ما لقي قبولًا لدى الطرف الأول، فقد تم الاتفاق على الآتي:',
+    c1:'يعتبر التمهيد السابق جزءًا لا يتجزأ من العقد ومكملًا لبنوده ومتممًا لأحكامه.',
+    c2:'أجّر الطرف الأول (المؤجر) إلى الطرف الثاني (المستأجر) {{نوع العين}} '+g.kaen+' بـ{{العنوان}}{{#المساحة}}، وتبلغ '+g.msahet+' {{المساحة}} متر مربع{{/المساحة}}، وذلك للسكن والاستعمال الشخصي للمستأجر وأسرته، ويلتزم المستأجر بالاستعمال الحسن وبعدم استعمال العين في أي نشاط يضر بالعقار أو يزعج الجيران.',
+    c3:'مدة الإيجار المتفق عليها هي {{المدة}}، تبدأ من {{من}} وتنتهي في {{إلى}}، ويلتزم المستأجر بإخلاء العين وردها للمؤجر في نهاية المدة المتفق عليها، ما لم يتفق الطرفان كتابة على غير ذلك قبل انتهائها.',
+    c4:'الأجرة المتفق عليها هي مبلغ {{الإيجار}} جنيه مصري ({{الإيجار بالحروف}} جنيه مصري) شهريًا، يلتزم المستأجر بدفعها ليد المؤجر {{موعد الدفع}}، وقد اتفق الطرفان على أنه اعتبارًا من {{تاريخ الزيادة}} تزاد القيمة الإيجارية بمبلغ {{الزيادة}} جنيه ({{الزيادة بالحروف}} جنيه مصري) لتصبح القيمة الإيجارية اعتبارًا من {{تاريخ الزيادة}} مبلغ {{الإيجار بعد الزيادة}} جنيه مصري ({{الإيجار بعد الزيادة بالحروف}} جنيه مصري).{{#التأمين}} وقد دفع الطرف الثاني للمؤجر مبلغ {{التأمين}} جنيه مصري ({{التأمين بالحروف}} جنيه مصري) كتأمين مسترد يرد له عند تسليم العين خالية من أي تلف أو مستحقات.{{/التأمين}}',
+    c5:'إذا تأخر المستأجر عن دفع الأجرة في المواعيد المحددة لمدة خمسة عشر يومًا بعد تنبيهه كتابيًا أو برسالة على رقمه المسجل في هذا العقد، كان للمؤجر أن يطلب فسخ العقد، مع احتفاظه بالحق في الأجرة المتأخرة والمصاريف.',
+    c6:'يلتزم المؤجر بصيانة الأساسات والأسقف والحوائط الخارجية والشبكات الرئيسية للمياه والكهرباء، ويلتزم المستأجر بصيانة الاستعمال اليومي الداخلي، وبكل ما يتلف بسبب إهماله أو إهمال أسرته أو من يستضيفه في العين.',
+    c7:'يلتزم المستأجر بسداد استهلاك الكهرباء والمياه والغاز الخاص بالعين المؤجرة، وما يخص العين من رسوم النظافة والصيانة المشتركة إن وجدت، من تاريخ استلامه للعين.',
+    c8:'لا يجوز للمستأجر تأجير العين من الباطن أو التنازل عن هذا العقد أو إسكان غير أسرته فيها دون موافقة كتابية من المؤجر، وفي حالة المخالفة يكون للمؤجر طلب فسخ العقد.',
+    c9:'يقر المستأجر بأنه قد عاين العين المعاينة التامة النافية للجهالة، وقبلها على حالتها الموضحة في هذا العقد، وبأنه صالح للانتفاع بها في الغرض المتفق عليه.',
+    c10:'إذا رغب المستأجر في ترك العين قبل نهاية المدة يلتزم بإخطار المؤجر قبل ذلك بشهرين على الأقل، ويسلم العين خالية من أي شواغل ومن أي مستحقات عليه، ويرد المفاتيح للمؤجر.',
+    c11:'جميع ما ينفقه المستأجر من أعمال دهانات أو تشطيب أو تحسينات بعد استلام العين لا يلزم المؤجر بشيء منها، ولا يحق للمستأجر مطالبة المؤجر بقيمتها عند الخروج، ويلتزم بإعادة العين كما استلمها، ولا يجوز له إجراء تعديلات في الحوائط الحاملة أو المرافق الرئيسية.',
+    c12:'اتفق الطرفان على أنه في حالة مخالفة المستأجر لأي بند من بنود هذا العقد ولم يصحح المخالفة خلال خمسة عشر يومًا من تنبيهه كتابيًا، كان للمؤجر طلب فسخ العقد وإخلاء العين بالطرق القانونية، مع احتفاظه بحقه في التعويض إن كان له مقتض.',
+    c13:'اتفق الطرفان على أن هذا العقد محرر في ظل أحكام القانون ٤ لسنة ١٩٩٦ الصادر بتاريخ ١٩٩٦/٠١/٣٠، والمعدل بالقانون ١٦٥ لسنة ٢٠٢٥ الصادر بتاريخ ٢٠٢٥/٠٨/٠٤، وأنه خاضع لأحكام القانون المدني، ولا يجوز تعديل بنوده إلا بالكتابة.',
+    c14:'تحرر هذا العقد من ثلاث صفحات عبارة عن أربعة عشر بندًا، ومن نسختين أصليتين بيد كل طرف نسخة للعمل بموجبها عند اللزوم.'
+  };
+}
+var CLAUSE_NAMES=['التمهيد','البند الأول','البند الثاني','البند الثالث','البند الرابع','البند الخامس','البند السادس','البند السابع','البند الثامن','البند التاسع','البند العاشر','البند الحادي عشر','البند الثاني عشر','البند الثالث عشر','البند الرابع عشر'];
+var CLAUSE_KEYS=['pre','c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12','c13','c14'];
+var KEY='abo_lease_v2';
+function defaultsFor(type){ return type==='shop'?shopClauses():resClauses(type); }
+var S={type:'shop', d:sharedData(), c:{shop:shopClauses(), flat:resClauses('flat'), house:resClauses('house')}};
+function cur(){ return S.c[S.type]; }
+
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY); if(!raw) return;
+    var o=JSON.parse(raw); if(!o) return;
+    if(o.type&&TYPES[o.type]) S.type=o.type;
+    if(o.d){ var base=sharedData(); for(var k in base){ if(o.d[k]!==undefined) base[k]=o.d[k]; } S.d=base; }
+    if(o.c){
+      ['shop','flat','house'].forEach(function(t){
+        var def=defaultsFor(t);
+        if(o.c[t]){ for(var j in def){ if(o.c[t][j]!==undefined) def[j]=o.c[t][j]; } }
+        S.c[t]=def;
+      });
+    }
+  }catch(e){}
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function isEdited(type){ return JSON.stringify(S.c[type])!==JSON.stringify(defaultsFor(type)); }
+
+/* ---------- tokens ---------- */
+function values(){
+  var d=S.d, months=monthsBetween(d.fromDate,d.toDate);
+  var rent=num(d.rent), inc=num(d.incAmount);
+  return {
+    'اسم المؤجر':d.lessorName,'رقم المؤجر':ad(d.lessorId),'إقامة المؤجر':d.lessorAddr,'ديانة المؤجر':d.lessorRel,'جنسية المؤجر':d.lessorNat,
+    'اسم المستأجر':d.lesseeName,'رقم المستأجر':ad(d.lesseeId),'إقامة المستأجر':d.lesseeAddr,'ديانة المستأجر':d.lesseeRel,'جنسية المستأجر':d.lesseeNat,
+    'نوع العين':TYPES[S.type].noun,'العنوان':d.propAddr,'النشاط':d.propActivity,'المساحة':d.propArea?ad(d.propArea):'',
+    'ملحقات':S.type==='house'?', وما يتبعه من أفنية أو سطح إن وجد':'',
+    'المدة':durWord(months),'من':arDate(d.fromDate),'إلى':arDate(d.toDate),
+    'الإيجار':fmt(rent),'الإيجار بالحروف':taf(rent),'موعد الدفع':d.payWhen,
+    'الزيادة':fmt(inc),'الزيادة بالحروف':taf(inc),'تاريخ الزيادة':arDate(d.incFrom),
+    'الإيجار بعد الزيادة':fmt(rent+inc),'الإيجار بعد الزيادة بالحروف':taf(rent+inc),
+    'التأمين':d.deposit?fmt(d.deposit):'','التأمين بالحروف':d.deposit?taf(d.deposit):'',
+    'تاريخ العقد':arDate(d.signDate),'اليوم':arDay(d.signDate)
+  };
+}
+function render(text,v){
+  var out=String(text||''), guard=0;
+  var cond=/\{\{#\s*([^}]+?)\s*\}\}([\s\S]*?)\{\{\/\s*\1\s*\}\}/g;
+  while(cond.test(out)&&guard++<30){
+    cond.lastIndex=0;
+    out=out.replace(cond,function(m,k,inner){ var val=v[k.trim()]; return (val&&String(val).trim())?inner:''; });
+  }
+  out=out.replace(/\{\{\s*([^}]+?)\s*\}\}/g,function(m,k){ var val=v[k.trim()]; return (val===undefined||val===null)?m:String(val); });
+  return out;
+}
+
+/* ---------- form ---------- */
+function field(k,label,opts){
+  opts=opts||{};
+  var d=S.d, val=d[k]==null?'':d[k];
+  var tip=opts.tip?'<span class="tip">'+esc(opts.tip)+'</span>':'';
+  if(opts.type==='area'){
+    return '<div class="field"><label for="f_'+k+'">'+esc(label)+tip+'</label><textarea id="f_'+k+'" data-k="'+k+'" rows="3" placeholder="'+esc(opts.ph||'')+'">'+esc(val)+'</textarea></div>';
+  }
+  var t=opts.type||'text';
+  var extra=(t==='number')?' inputmode="numeric" min="0" step="1"':'';
+  return '<div class="field"><label for="f_'+k+'">'+esc(label)+tip+'</label><input id="f_'+k+'" data-k="'+k+'" type="'+t+'"'+extra+' value="'+esc(val)+'" placeholder="'+esc(opts.ph||'')+'"></div>';
+}
+function buildForm(){
+  var d=S.d, months=monthsBetween(d.fromDate,d.toDate), rent=num(d.rent), inc=num(d.incAmount);
+  var chips=['اسم المؤجر','اسم المستأجر','رقم المؤجر','رقم المستأجر','إقامة المؤجر','إقامة المستأجر','نوع العين','العنوان','النشاط','المساحة','المدة','من','إلى','الإيجار','الإيجار بالحروف','موعد الدفع','الزيادة','الزيادة بالحروف','تاريخ الزيادة','الإيجار بعد الزيادة','الإيجار بعد الزيادة بالحروف','التأمين','التأمين بالحروف','تاريخ العقد','اليوم'];
+  var chipHtml='<div class="chips">'+chips.map(function(c){ return '<button type="button" class="chip" data-tok="'+esc(c)+'">'+esc(c)+'</button>'; }).join('')+'</div>';
+  var typesHtml='<div class="types">'+['shop','flat','house'].map(function(t){
+    return '<button type="button" class="tbtn" data-type="'+t+'" aria-pressed="'+(S.type===t?'true':'false')+'">'+esc(TYPES[t].label)+'</button>';
+  }).join('')+'</div>';
+  var clauses=CLAUSE_KEYS.map(function(k,i){
+    return '<div class="clause"><div class="num"><b>'+esc(CLAUSE_NAMES[i])+'</b><button type="button" class="rst" data-rst="'+k+'">إرجاع الأصلي</button></div>'
+      +'<textarea data-cl="'+k+'" rows="'+(i===0||k==='c4'?4:3)+'">'+esc(cur()[k])+'</textarea></div>';
+  }).join('');
+  var activityField=(S.type==='shop')?field('propActivity','النشاط',{ph:'مثال: معرض للسيراميك'}):'';
+  var html=''
+  +'<h2>نوع العقد</h2><div class="card">'+typesHtml
+    +'<p class="calc" id="typeNote">'+esc(typeNote())+'</p></div>'
+  +'<h2>بيانات المؤجر</h2><div class="card">'
+    +field('lessorName','اسم المؤجر')
+    +field('lessorId','الرقم القومي',{tip:'١٤ رقم'})
+    +field('lessorAddr','محل الإقامة')
+    +'<div class="two">'+field('lessorRel','الديانة')+field('lessorNat','الجنسية')+'</div>'
+  +'</div>'
+  +'<h2>بيانات المستأجر</h2><div class="card">'
+    +field('lesseeName','اسم المستأجر')
+    +field('lesseeId','الرقم القومي',{tip:'١٤ رقم'})
+    +field('lesseeAddr','محل الإقامة')
+    +'<div class="two">'+field('lesseeRel','الديانة')+field('lesseeNat','الجنسية')+'</div>'
+  +'</div>'
+  +'<h2>العين المؤجرة</h2><div class="card">'
+    +field('propAddr','العنوان')
+    +activityField
+    +field('propArea','المساحة (متر)',{type:'number',tip:'لو سيبتها فاضية، جملة المساحة بتتشال من العقد'})
+  +'</div>'
+  +'<h2>المدة</h2><div class="card">'
+    +'<div class="two">'+field('fromDate','من',{type:'date'})+field('toDate','إلى',{type:'date'})+'</div>'
+    +'<p class="calc" id="calcDur">المدة: <b>'+esc(durWord(months)||'—')+'</b></p>'
+  +'</div>'
+  +'<h2>الإيجار</h2><div class="card">'
+    +'<div class="two">'+field('rent','قيمة الإيجار الشهري (جنيه)',{type:'number'})+field('payWhen','موعد الدفع')+'</div>'
+    +'<div class="two">'+field('incAmount','الزيادة السنوية (جنيه)',{type:'number'})+field('incFrom','تاريخ بداية الزيادة',{type:'date'})+'</div>'
+    +'<p class="calc" id="calcInc">الإيجار بعد الزيادة: <b>'+fmt(rent+inc)+' جنيه</b> · بالحروف: <b>'+esc(taf(rent+inc))+'</b></p>'
+  +'</div>'
+  +'<h2>التأمين</h2><div class="card">'
+    +field('deposit','قيمة التأمين (جنيه)',{type:'number',tip:'لو فاضي، جملة التأمين بتتشال من البند الرابع'})
+  +'</div>'
+  +'<h2>بنود إضافية</h2><div class="card">'
+    +field('extra','بنود تحب تضيفها',{type:'area',ph:'كل بند في سطر. لو مفيش، سيبها فاضية.'})
+  +'</div>'
+  +'<h2>نص البنود</h2>'
+  +'<p class="hint" style="margin:0 0 10px">التمهيد و١٤ بند، كلهم قابلين للتعديل. لو عايز تحط قيمة من الحقول جوه بند: دوس جوه البند الأول، وبعدين افتح «إدراج قيمة» واختار اللي عايزه.</p>'
+  +'<details class="tokens"><summary>إدراج قيمة في بند</summary>'+chipHtml+'</details>'
+  +clauses
+  +'<h2>تاريخ تحرير العقد</h2><div class="card">'+field('signDate','تاريخ العقد',{type:'date'})+'</div>';
+  document.getElementById('form').innerHTML=html;
+  bindForm();
+}
+function typeNote(){
+  if(S.type==='shop') return 'بنود المحل التجاري، بنص عقد محل السيراميك الأصلي بعد تصحيح الاستخراج.';
+  if(S.type==='flat') return 'بنود سكنية للشقة: السكن والاستعمال، الصيانة، المية والكهرباء، التأمين، الإخلاء، الزيادة السنوية.';
+  return 'بنود سكنية للبيت، وبتزود في التمهيد ذكر الأفنية والسطح إن وجد.';
+}
+function bindForm(){
+  var form=document.getElementById('form');
+  form.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.dataset&&t.dataset.k){ S.d[t.dataset.k]=t.value; save(); refreshCalc(); }
+    if(t.dataset&&t.dataset.cl){ cur()[t.dataset.cl]=t.value; save(); }
+  });
+  form.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.dataset&&t.dataset.k){
+      S.d[t.dataset.k]=t.value;
+      if(t.dataset.k==='fromDate'){ var auto=addYear(t.value); if(auto){ S.d.incFrom=auto; var f=document.getElementById('f_incFrom'); if(f) f.value=auto; } }
+      save(); refreshCalc();
+    }
+  });
+  form.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.classList.contains('tbtn')){ switchType(b.dataset.type); return; }
+    if(b.classList.contains('rst')){
+      var k=b.dataset.rst, dc=defaultsFor(S.type);
+      cur()[k]=dc[k]; save(); var ta=form.querySelector('textarea[data-cl="'+k+'"]'); if(ta) ta.value=dc[k];
+      return;
+    }
+    if(b.classList.contains('chip')){
+      var tok='{{'+b.dataset.tok+'}}';
+      var active=document.activeElement;
+      if(active&&active.dataset&&active.dataset.cl){
+        var st=active.selectionStart||0, en=active.selectionEnd||0, v=active.value;
+        active.value=v.slice(0,st)+tok+v.slice(en);
+        var pos=st+tok.length;
+        active.focus(); active.setSelectionRange(pos,pos);
+        cur()[active.dataset.cl]=active.value; save();
+      } else {
+        showMsg('اضغط جوه البند اللي عايز تحط القيمة فيه الأول، وبعدين افتح «إدراج قيمة» واختار الاسم.');
+      }
+    }
+  });
+}
+function switchType(t){
+  if(!TYPES[t]||t===S.type) return;
+  if(isEdited(S.type)&&!confirm('هتحوّل العقد لبنود «'+TYPES[t].label+'». تعديلاتك في بنود «'+TYPES[S.type].label+'» بتتحفظ ومش بتضيع، وهترجع لها لما تختارها تاني. تحوّل؟')) return;
+  S.type=t; save(); buildForm(); buildDoc(); showMsg('العقد بقى: '+TYPES[t].label+' — بنوده اتغيّرت.');
+}
+function refreshCalc(){
+  var months=monthsBetween(S.d.fromDate,S.d.toDate), rent=num(S.d.rent), inc=num(S.d.incAmount);
+  var a=document.getElementById('calcDur'), b=document.getElementById('calcInc');
+  if(a) a.innerHTML='المدة: <b>'+esc(durWord(months)||'—')+'</b>';
+  if(b) b.innerHTML='الإيجار بعد الزيادة: <b>'+fmt(rent+inc)+' جنيه</b> · بالحروف: <b>'+esc(taf(rent+inc))+'</b>';
+}
+function showMsg(t){ var m=document.getElementById('msg'); m.textContent=t||''; if(t){ clearTimeout(showMsg._t); showMsg._t=setTimeout(function(){ m.textContent=''; },7000); } }
+
+/* ---------- document ---------- */
+function buildDoc(){
+  var d=S.d, v=values(), months=monthsBetween(d.fromDate,d.toDate);
+  var title='عقد إيجار '+TYPES[S.type].label;
+  var extraLines=String(d.extra||'').split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+  var h='';
+  h+='<p class="t1">'+esc(title)+'</p>';
+  h+='<p class="t2">طبقًا لأحكام القانون رقم ٤ لسنة ١٩٩٦ المعدل بالقانون رقم ١٦٥ لسنة ٢٠٢٥</p>';
+  h+='<hr class="rule">';
+  h+='<p class="lead">عقــــد إيجــــار</p>';
+  h+='<p style="text-align:center;margin:0 0 2px">إنه في يوم <b>'+esc(arDay(d.signDate)||'—')+'</b> الموافق <b>'+esc(arDate(d.signDate)||'—')+'</b>، حرر هذا العقد بين كل من:</p>';
+  h+='<p class="party"><b>أولًا: الطرف الأول (مؤجر)</b></p>';
+  h+='<p class="party">السيد / <b>'+esc(d.lessorName)+'</b> — الديانة: '+esc(d.lessorRel)+' — الجنسية: '+esc(d.lessorNat)+'.</p>';
+  h+='<p class="party">رقم قومي: <b>'+esc(ad(d.lessorId))+'</b>، ومقيم بـ <b>'+esc(d.lessorAddr)+'</b> ويحمل بطاقة قومية.</p>';
+  h+='<p class="party"><b>ثانيًا: الطرف الثاني (مستأجر)</b></p>';
+  h+='<p class="party">السيد / <b>'+esc(d.lesseeName)+'</b> — الديانة: '+esc(d.lesseeRel)+' — الجنسية: '+esc(d.lesseeNat)+'.</p>';
+  h+='<p class="party">رقم قومي: <b>'+esc(ad(d.lesseeId))+'</b>، ومقيم بـ <b>'+esc(d.lesseeAddr)+'</b> ويحمل بطاقة قومية.</p>';
+  h+='<p style="margin-top:10px">بعد أن أقر طرفا التعاقد بكامل أهليتهما القانونية وصلاحيتهما للتعاقد، اتفقا على الآتي:</p>';
+  var C=cur();
+  CLAUSE_KEYS.forEach(function(k,i){
+    var body=render(C[k],v).trim();
+    if(!body) return;
+    h+='<div class="dc"><h4>'+esc(CLAUSE_NAMES[i])+'</h4><p>'+esc(body).replace(/\n+/g,'</p><p>')+'</p></div>';
+  });
+  if(extraLines.length){
+    h+='<div class="dc"><h4>بنود إضافية</h4>';
+    extraLines.forEach(function(l){ h+='<p>'+esc(render(l,v))+'</p>'; });
+    h+='</div>';
+  }
+  h+='<div class="sigs">'
+    +'<div><p class="who">الطرف الأول – المؤجر</p><p>الاسم: '+esc(d.lessorName)+'</p><p>التوقيع: ........................</p></div>'
+    +'<div><p class="who">الطرف الثاني – المستأجر</p><p>الاسم: '+esc(d.lesseeName)+'</p><p>التوقيع: ........................</p></div>'
+    +'</div>';
+  h+='<p class="foot">'+esc(title)+' — '+esc(durWord(months)||'')+' — '+esc(arDate(d.fromDate))+' حتى '+esc(arDate(d.toDate))+'</p>';
+  document.getElementById('doc').innerHTML=h;
+}
+function checkReady(){
+  var miss=[];
+  if(!String(S.d.lessorName).trim()) miss.push('اسم المؤجر');
+  if(!String(S.d.lesseeName).trim()) miss.push('اسم المستأجر');
+  if(!String(S.d.propAddr).trim()) miss.push('عنوان العين');
+  if(!parseD(S.d.fromDate)) miss.push('تاريخ البداية');
+  if(!parseD(S.d.toDate)) miss.push('تاريخ النهاية');
+  if(!parseD(S.d.signDate)) miss.push('تاريخ العقد');
+  return miss;
+}
+function doPrint(){
+  var miss=checkReady();
+  if(miss.length){ showMsg('ناقص: '+miss.join('، ')+'. كمّلهم الأول عشان العقد يطلع سليم.'); return; }
+  buildDoc(); document.body.classList.add('preview');
+  setTimeout(function(){ window.print(); },120);
+}
+document.getElementById('btnPrint').addEventListener('click',doPrint);
+document.getElementById('btnPdf').addEventListener('click',function(){
+  var miss=checkReady();
+  if(miss.length){ showMsg('ناقص: '+miss.join('، ')+'. كمّلهم الأول عشان العقد يطلع سليم.'); return; }
+  buildDoc(); document.body.classList.add('preview');
+  showMsg('لما تفتح شاشة الطباعة اختار «حفظ كـ PDF» أو «Save as PDF» بدل الطابعة.');
+  setTimeout(function(){ window.print(); },160);
+});
+document.getElementById('btnPreview').addEventListener('click',function(){
+  buildDoc(); document.body.classList.add('preview'); window.scrollTo(0,0);
+});
+document.getElementById('pbarClose').addEventListener('click',function(){
+  document.body.classList.remove('preview'); window.scrollTo(0,0);
+});
+window.addEventListener('beforeprint',buildDoc);
+load(); buildForm(); buildDoc();
+</script>
+</body>
+</html>
