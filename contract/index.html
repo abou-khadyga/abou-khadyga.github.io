@@ -53,13 +53,28 @@ h2{margin:24px 0 12px;padding-inline-start:12px;border-inline-start:4px solid va
 .msg:empty{display:none}
 #docwrap{display:none;padding:10px 6px 30px}
 body.preview #docwrap{display:block}
-#doc{background:#fff;color:#111;margin:0 auto;max-width:210mm;padding:16mm 14mm;box-shadow:0 2px 18px rgba(0,0,0,.12);border-radius:4px}
+#doc{background:transparent;color:#111;margin:0 auto;width:210mm;padding:0;border-radius:0}
 #doc,#doc *{font-family:'Traditional Arabic','Amiri','Amiri Page','Noto Naskh Arabic','Scheherazade New',serif}
-#doc{direction:rtl;text-align:right;font-size:20px;line-height:1.85;font-weight:600}
+#doc{direction:rtl;text-align:right;font-size:19px;line-height:1.66;font-weight:600}
+#doc .page{width:210mm;height:297mm;padding:12mm;box-sizing:border-box;background:#fff;display:flex;flex-direction:column;overflow:hidden;position:relative;margin:0 auto 10mm;box-shadow:0 2px 18px rgba(0,0,0,.12);break-after:page;page-break-after:always}
+#doc .page:last-child{break-after:auto;page-break-after:auto;margin-bottom:0}
+#doc .pbody{flex:1 1 auto;min-height:0;overflow:hidden}
+#doc .psig{flex:0 0 auto;height:26mm;margin-top:3mm;display:grid;grid-template-columns:1fr 1fr;gap:16mm;border-top:1px solid #bbb;padding-top:3mm;break-inside:avoid}
+#doc .psig .who{margin:0;font-size:14.5px;font-weight:700}
+#doc .psig .nm{margin:0 0 2mm;font-size:14px;color:#222}
+#doc .psig .ln{height:12mm;border-bottom:1.2px solid #333;position:relative}
+#doc .psig .ln span{position:absolute;bottom:1px;inset-inline-start:0;font-size:11.5px;color:#555}
+#doc .psig .lbl{margin:1mm 0 0;font-size:12px;color:#444;text-align:center}
+#doc .pbody h4{margin:8px 0 3px;font-size:19px;font-weight:700;text-align:center}
+#doc .pbody>*:first-child{margin-top:0}
+#doc .mbx{display:flow-root}
+@media screen and (max-width:820px){#doc{zoom:.72}#docwrap{padding:6px 4px 30px}}
+@media screen and (max-width:560px){#doc{zoom:.46}}
+@media screen and (max-width:400px){#doc{zoom:.41}}
 #doc .t1{text-align:center;font-size:30px;font-weight:700;line-height:1.4;margin:0 0 2px}
 #doc .t2{text-align:center;font-size:17px;margin:0 0 4px}
 #doc .rule{border:0;border-top:2px solid #111;margin:6px 0 14px}
-#doc p{margin:0 0 7px;text-align:justify;text-justify:inter-word}
+#doc p{margin:0 0 6px;text-align:justify;text-justify:inter-word}
 #doc .party{margin:0 0 4px}
 #doc .lead{text-align:center;font-weight:700;font-size:22px;margin:0 0 10px}
 #doc .dc{margin:11px 0 0;background:none;border:0;border-radius:0;padding:0}
@@ -67,17 +82,17 @@ body.preview #docwrap{display:block}
 #doc .dc p{margin:0}
 #doc .nw{white-space:nowrap}
 #doc .pb{unicode-bidi:isolate;direction:ltr}
-#doc .idpage{break-before:page;page-break-before:always;margin-top:0}
+#doc .idpage{margin-top:0}
 #doc .idpage h4{text-align:center;font-size:20px;margin:0 0 10px}
 #doc .idpage .idimg{margin:0 auto 6mm;text-align:center}
 #doc .idpage img{max-width:100%;max-height:96mm;border:1px solid #bbb}
 #doc .idpage .cap{text-align:center;font-size:15px;color:#444;margin-top:4px}
-#doc .sigs{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:24px;break-inside:avoid;page-break-inside:avoid}
+#doc .sigs{display:none}
 #doc .sigs div{border-top:1px solid #999;padding-top:10px;font-size:17px;line-height:2.1}
 #doc .sigs .who{font-weight:700;text-align:center;margin-bottom:6px}
 #doc .foot{margin-top:16px;text-align:center;font-size:14px;color:#555;border-top:1px solid #ccc;padding-top:6px}
-#doc .cover{break-after:page;page-break-after:always;margin:0;padding:0}
-#doc .frame{border:3px solid #000;padding:6px;min-height:238mm}
+#doc .coverpage{padding:0}
+#doc .coverpage .frame{border:3px solid #000;padding:6px;min-height:283mm;margin:7mm}
 #doc .frame2{border:1px solid #000;min-height:234mm;display:flex;flex-direction:column;align-items:center;padding:12mm 8mm 10mm}
 #doc .bas{width:74%;max-width:125mm;margin:0 auto;display:block}
 #doc .tbox{margin-top:24mm;background:linear-gradient(#f4f4f4,#c9c9c9);border:1px solid #8d8d8d;padding:12px 30px;text-align:center;min-width:116mm}
@@ -90,15 +105,16 @@ body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space
 .pbar button{border:1px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:10px;font:inherit;font-size:13.5px;padding:9px 14px;cursor:pointer}
 .pbar span{font-size:13px;opacity:.9}
 @media print{
-  @page{size:A4;margin:15mm 14mm}
+  @page{size:A4;margin:0}
   html,body{background:#fff!important}
   .app,.bar,.pbar,.head,.hint,.tokens{display:none!important}
   #docwrap{display:block!important;padding:0!important}
   #doc{box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:none!important;margin:0!important;font-size:19px;line-height:1.72;font-weight:600}
+  #doc .page{box-shadow:none!important;border-radius:0!important;margin:0!important;width:210mm;height:297mm}
   #doc .t1{font-size:27px}
   #doc .dc{margin-top:8px;background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
   #doc .dc h4{font-size:18px}
-  #doc .frame{min-height:240mm;padding:5px}
+  #doc .coverpage .frame{min-height:283mm;padding:5px}
   #doc .frame2{min-height:236mm;padding:10mm 7mm 8mm}
   #doc .tbox{margin-top:22mm;padding:10px 26px}
   #doc .tbox .ct1{font-size:28px}
@@ -428,56 +444,103 @@ function showMsg(t){ var m=document.getElementById('msg'); m.textContent=t||''; 
 
 /* ---------- document ---------- */
 function syncPages(){ var has=!!(S.img.front||S.img.back); if(has && S.d.pages==='أربع'){ S.d.pages='خمس'; save(); var f=document.getElementById('f_pages'); if(f) f.value='خمس'; } if(!has && S.d.pages==='خمس'){ S.d.pages='أربع'; save(); var g=document.getElementById('f_pages'); if(g) g.value='أربع'; } }
+var _fontsOk=false;
+function sigBlock(){
+  var d=S.d;
+  return '<div class="psig">'
+   +'<div><p class="who">طرف أول – مؤجر</p><p class="nm">الاسم: '+esc(d.lessorName)+'</p><div class="ln"><span>التوقيع</span></div></div>'
+   +'<div><p class="who">طرف ثاني – مستأجر</p><p class="nm">الاسم: '+esc(d.lesseeName)+'</p><div class="ln"><span>التوقيع</span></div></div>'
+   +'</div>';
+}
 function buildDoc(){
   syncPages();
   var d=S.d, v=values(), months=monthsBetween(d.fromDate,d.toDate);
   var title='عقد إيجار '+TYPES[S.type].label;
   var extraLines=String(d.extra||'').split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
-  var h='';
-  h+='<div class="cover"><div class="frame"><div class="frame2">'
+  var docEl=document.getElementById('doc');
+  var coverInner='<div class="frame"><div class="frame2">'
     +'<img class="bas" src="'+BASMALA+'" alt="بسم الله الرحمن الرحيم">'
     +'<div class="tbox"><p class="ct1">'+esc(title)+'</p><p class="ct2">طبقًا لأحكام القانون ٤ لسنة ١٩٩٦</p><p class="ct2">المعدل بالقانون ١٦٥ لسنة ٢٠٢٥</p></div>'
     +'<div class="clines">'
       +'<p><b>المـــــؤجـــــر</b> : '+esc(d.lessorName)+'</p>'
       +'<p><b>المستــــاجــــر</b> : '+esc(d.lesseeName)+'</p>'
       +'<p><b>العين المــؤجــرة</b> : '+esc(TYPES[S.type].label)+' – '+esc(d.propAddr)+'</p>'
-    +'</div>'
-  +'</div></div></div>';
-  h+='<p class="t1">'+esc(title)+'</p>';
-  h+='<p class="t2">طبقًا لأحكام القانون رقم ٤ لسنة ١٩٩٦ المعدل بالقانون رقم ١٦٥ لسنة ٢٠٢٥</p>';
-  h+='<hr class="rule">';
-  h+='<p class="lead">عقــــد إيجــــار</p>';
-  h+='<p style="text-align:center;margin:0 0 2px">إنه في يوم <b>'+esc(arDay(d.signDate)||'—')+'</b> الموافق <b>'+esc(arDate(d.signDate)||'—')+'</b>، حرر هذا العقد بين كل من:</p>';
-  h+='<p class="party"><b>أولا: الطرف الأول '+pf('(مؤجر)')+'</b></p>';
-  h+='<p class="party">السيد / <b>'+esc(d.lessorName)+'</b> — الديانة: '+esc(d.lessorRel)+' — الجنسية: '+esc(d.lessorNat)+'.</p>';
-  h+='<p class="party">رقم قومي: <b>'+esc(ad(d.lessorId))+'</b>، ومقيم بـ <b>'+esc(d.lessorAddr)+'</b> ويحمل بطاقة قومية.</p>';
-  h+='<p class="party"><b>ثانيا: الطرف الثاني '+pf('(مستأجر)')+'</b></p>';
-  h+='<p class="party">السيد / <b>'+esc(d.lesseeName)+'</b> — الديانة: '+esc(d.lesseeRel)+' — الجنسية: '+esc(d.lesseeNat)+'.</p>';
-  h+='<p class="party">رقم قومي: <b>'+esc(ad(d.lesseeId))+'</b>، ومقيم بـ <b>'+esc(d.lesseeAddr)+'</b> ويحمل بطاقة قومية'+(d.lesseePhone?' — هاتف: <b>'+esc(d.lesseePhone)+'</b>':'')+'.</p>';
-  h+='<p style="margin-top:10px">بعد أن أقر طرفا التعاقد بكامل أهليتهما القانونية وصلاحيتهما للتعاقد، اتفقا على الآتي:</p>';
+    +'</div></div></div>';
+  var B=[];
+  B.push('<p class="t1">'+esc(title)+'</p>');
+  B.push('<p class="t2">طبقًا لأحكام القانون رقم ٤ لسنة ١٩٩٦ المعدل بالقانون رقم ١٦٥ لسنة ٢٠٢٥</p>');
+  B.push('<hr class="rule">');
+  B.push('<p class="lead">عقــــد إيجــــار</p>');
+  B.push('<p style="text-align:center;margin:0 0 2px">إنه في يوم <b>'+esc(arDay(d.signDate)||'—')+'</b> الموافق <b>'+esc(arDate(d.signDate)||'—')+'</b>، حرر هذا العقد بين كل من:</p>');
+  B.push('<p class="party"><b>أولا: الطرف الأول '+pf('(مؤجر)')+'</b></p>');
+  B.push('<p class="party">السيد / <b>'+esc(d.lessorName)+'</b> — الديانة: '+esc(d.lessorRel)+' — الجنسية: '+esc(d.lessorNat)+'.</p>');
+  B.push('<p class="party">رقم قومي: <b>'+esc(ad(d.lessorId))+'</b>، ومقيم بـ <b>'+esc(d.lessorAddr)+'</b> ويحمل بطاقة قومية.</p>');
+  B.push('<p class="party"><b>ثانيا: الطرف الثاني '+pf('(مستأجر)')+'</b></p>');
+  B.push('<p class="party">السيد / <b>'+esc(d.lesseeName)+'</b> — الديانة: '+esc(d.lesseeRel)+' — الجنسية: '+esc(d.lesseeNat)+'.</p>');
+  B.push('<p class="party">رقم قومي: <b>'+esc(ad(d.lesseeId))+'</b>، ومقيم بـ <b>'+esc(d.lesseeAddr)+'</b> ويحمل بطاقة قومية'+(d.lesseePhone?' — هاتف: <b>'+esc(d.lesseePhone)+'</b>':'')+'.</p>');
+  B.push('<p style="margin-top:10px">بعد أن أقر طرفا التعاقد بكامل أهليتهما القانونية وصلاحيتهما للتعاقد، اتفقا على الآتي:</p>');
   var C=cur();
   CLAUSE_KEYS.forEach(function(k,i){
     var body=render(C[k],v).trim();
     if(!body) return;
-    h+='<div class="dc"><h4>'+esc(CLAUSE_NAMES[i])+'</h4><p>'+pf(esc(body)).replace(/\n+/g,'</p><p>')+'</p></div>';
+    var paras=pf(esc(body)).split(/\n+/).filter(function(x){ return x.trim(); });
+    B.push('<h4 class="ch">'+esc(CLAUSE_NAMES[i])+'</h4>');
+    paras.forEach(function(pp){ B.push('<p>'+pp+'</p>'); });
   });
   if(extraLines.length){
-    h+='<div class="dc"><h4>بنود إضافية</h4>';
-    extraLines.forEach(function(l){ h+='<p>'+pf(esc(render(l,v)))+'</p>'; });
-    h+='</div>';
+    B.push('<h4 class="ch">بنود إضافية</h4>');
+    extraLines.forEach(function(l){ B.push('<p>'+pf(esc(render(l,v)))+'</p>'); });
   }
-  h+='<div class="sigs">'
-    +'<div><p class="who">الطرف الأول – المؤجر</p><p>الاسم: '+esc(d.lessorName)+'</p><p>التوقيع: ........................</p></div>'
-    +'<div><p class="who">الطرف الثاني – المستأجر</p><p>الاسم: '+esc(d.lesseeName)+'</p><p>التوقيع: ........................</p></div>'
-    +'</div>';
-  h+='<p class="foot">'+esc(title)+' — '+esc(durWord(months)||'')+' — '+esc(arDate(d.fromDate))+' حتى '+esc(arDate(d.toDate))+'</p>';
+  B.push('<p class="foot">'+esc(title)+' — '+esc(durWord(months)||'')+' — '+esc(arDate(d.fromDate))+' حتى '+esc(arDate(d.toDate))+'</p>');
+  var blocks=[];
+  for(var i=0;i<B.length;i++){
+    if(/^<h4/.test(B[i]) && i+1<B.length){ blocks.push(B[i]+B[i+1]); i++; }
+    else blocks.push(B[i]);
+  }
+  docEl.innerHTML='';
+  var cover=document.createElement('div'); cover.className='page coverpage'; cover.innerHTML=coverInner; docEl.appendChild(cover);
+  var wrap=document.getElementById('docwrap');
+  var wasHidden=(getComputedStyle(wrap).display==='none');
+  if(wasHidden){ wrap.style.display='block'; wrap.style.visibility='hidden'; wrap.style.position='absolute'; wrap.style.left='-99999px'; wrap.style.top='0'; }
+  var probe=document.createElement('div');
+  probe.className='page'; probe.style.position='absolute'; probe.style.left='-20000px'; probe.style.top='0';
+  var pbody=document.createElement('div'); pbody.className='pbody';
+  var psig=document.createElement('div'); psig.className='psig'; psig.innerHTML='<div></div><div></div>';
+  probe.appendChild(pbody); probe.appendChild(psig); docEl.appendChild(probe);
+  var H=pbody.getBoundingClientRect().height;
+  var heights=blocks.map(function(b){
+    pbody.innerHTML='<div class="mbx">'+b+'</div>';
+    return pbody.firstElementChild.getBoundingClientRect().height;
+  });
+  var pages=[], acc=[], accH=0;
+  for(var i=0;i<blocks.length;i++){
+    var hh=heights[i];
+    if(acc.length && accH+hh>H-2){ pages.push(acc); acc=[]; accH=0; }
+    acc.push(blocks[i]); accH+=hh;
+  }
+  if(acc.length) pages.push(acc);
+  docEl.removeChild(probe);
+  if(wasHidden){ wrap.style.display=''; wrap.style.visibility=''; wrap.style.position=''; wrap.style.left=''; wrap.style.top=''; }
+  pages.forEach(function(pg){
+    var el=document.createElement('div'); el.className='page';
+    var b=document.createElement('div'); b.className='pbody'; b.innerHTML=pg.join('');
+    el.appendChild(b);
+    var sg=document.createElement('div'); sg.innerHTML=sigBlock(); el.appendChild(sg.firstChild);
+    docEl.appendChild(el);
+  });
   if(S.img.front||S.img.back){
-    h+='<div class="idpage"><h4>صور البطاقة</h4>';
-    if(S.img.front) h+='<div class="idimg"><img src="'+S.img.front+'" alt="وش البطاقة"><p class="cap">وش البطاقة — '+esc(d.lesseeName)+'</p></div>';
-    if(S.img.back) h+='<div class="idimg"><img src="'+S.img.back+'" alt="ضهر البطاقة"><p class="cap">ضهر البطاقة — '+esc(d.lesseeName)+'</p></div>';
-    h+='</div>';
+    var ip=document.createElement('div'); ip.className='page idpage';
+    var ib=document.createElement('div'); ib.className='pbody';
+    var ih='<h4>صور البطاقة</h4>';
+    if(S.img.front) ih+='<div class="idimg"><img src="'+S.img.front+'" alt="وش البطاقة"><p class="cap">وش البطاقة — '+esc(d.lesseeName)+'</p></div>';
+    if(S.img.back) ih+='<div class="idimg"><img src="'+S.img.back+'" alt="ضهر البطاقة"><p class="cap">ضهر البطاقة — '+esc(d.lesseeName)+'</p></div>';
+    ib.innerHTML=ih; ip.appendChild(ib);
+    var sg2=document.createElement('div'); sg2.innerHTML=sigBlock(); ip.appendChild(sg2.firstChild);
+    docEl.appendChild(ip);
   }
-  document.getElementById('doc').innerHTML=h;
+  if(document.fonts && document.fonts.status!=='loaded' && !_fontsOk){
+    document.fonts.ready.then(function(){ _fontsOk=true; buildDoc(); });
+  }
 }
 function checkReady(){
   var miss=[];
