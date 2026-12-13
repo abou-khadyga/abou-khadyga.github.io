@@ -295,7 +295,7 @@ function render(text,v){
 function field(k,label,opts){
   opts=opts||{};
   var d=S.d, val=d[k]==null?'':d[k];
-  var tip=opts.tip?'<span class="tip">'+esc(opts.tip)+'</span>':'';
+  var tip=(opts.tip && String(val).trim()==='')?'<span class="tip">'+esc(opts.tip)+'</span>':'';
   if(opts.type==='area'){
     return '<div class="field"><label for="f_'+k+'">'+esc(label)+tip+'</label><textarea id="f_'+k+'" data-k="'+k+'" rows="3" placeholder="'+esc(opts.ph||'')+'">'+esc(val)+'</textarea></div>';
   }
