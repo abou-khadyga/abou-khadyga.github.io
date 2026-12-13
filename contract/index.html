@@ -55,7 +55,7 @@ h2{margin:24px 0 12px;padding-inline-start:12px;border-inline-start:4px solid va
 body.preview #docwrap{display:block}
 #doc{background:#fff;color:#111;margin:0 auto;max-width:210mm;padding:16mm 14mm;box-shadow:0 2px 18px rgba(0,0,0,.12);border-radius:4px}
 #doc,#doc *{font-family:'Traditional Arabic','Amiri','Amiri Page','Noto Naskh Arabic','Scheherazade New',serif}
-#doc{direction:rtl;text-align:right;font-size:19px;line-height:1.95}
+#doc{direction:rtl;text-align:right;font-size:20px;line-height:1.85;font-weight:600}
 #doc .t1{text-align:center;font-size:30px;font-weight:700;line-height:1.4;margin:0 0 2px}
 #doc .t2{text-align:center;font-size:17px;margin:0 0 4px}
 #doc .rule{border:0;border-top:2px solid #111;margin:6px 0 14px}
@@ -65,6 +65,7 @@ body.preview #docwrap{display:block}
 #doc .dc{margin:11px 0 0;background:none;border:0;border-radius:0;padding:0}
 #doc .dc h4{margin:0 0 3px;font-size:19px;font-weight:700;text-align:center;break-after:avoid;page-break-after:avoid}
 #doc .dc p{margin:0}
+#doc .nw{white-space:nowrap}
 #doc .pb{unicode-bidi:isolate;direction:ltr}
 #doc .idpage{break-before:page;page-break-before:always;margin-top:0}
 #doc .idpage h4{text-align:center;font-size:20px;margin:0 0 10px}
@@ -93,7 +94,7 @@ body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space
   html,body{background:#fff!important}
   .app,.bar,.pbar,.head,.hint,.tokens{display:none!important}
   #docwrap{display:block!important;padding:0!important}
-  #doc{box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:none!important;margin:0!important;font-size:17px;line-height:1.8}
+  #doc{box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:none!important;margin:0!important;font-size:19px;line-height:1.72;font-weight:600}
   #doc .t1{font-size:27px}
   #doc .dc{margin-top:8px;background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
   #doc .dc h4{font-size:18px}
@@ -130,7 +131,7 @@ var AR_D=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
 function ad(n){ return String(n==null?'':n).replace(/[0-9]/g,function(d){return AR_D[+d];}); }
 function num(v){ var n=parseFloat(String(v).replace(/[^\d.\-]/g,'')); return isNaN(n)?0:n; }
 function fmt(n){ n=Math.round(num(n)); return ad(String(n)); }
-function pf(h){ return String(h).replace(/\(/g,'<span class="pb">(</span>').replace(/\)/g,'<span class="pb">)</span>'); }
+function pf(h){ return String(h).replace(/[()]/g,function(c){return c==='('?'<span class="pb">)</span>':'<span class="pb">(</span>';}).replace(/<\/span>(\S)/g,'</span> $1').replace(/(\S)<span class="pb">/g,'$1 <span class="pb">').replace(/<\/span> /g,'</span>&nbsp;').replace(/ <span class="pb">/g,'&nbsp;<span class="pb">'); }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -188,7 +189,7 @@ function shopClauses(){
     c1:'يعتبر التمهيد السابق جزءًا لا يتجزأ من العقد ومكملًا لبنوده ومتممًا لأحكامه.',
     c2:'أجّر الطرف الأول (المؤجر) إلى الطرف الثاني (المستأجر) ما هو محل بالدور الأرضي بالعقار – {{العنوان}} – بقصد استعماله {{النشاط}}{{#المساحة}}، وتبلغ مساحته {{المساحة}} متر مربع{{/المساحة}}، ويستعمل استعمالًا حسنًا بدون أن يتسبب في إزعاج الآخرين.',
     c3:'مدة الإيجار المتفق عليها هي {{المدة}}، تبدأ من {{من}} وتنتهي في {{إلى}}، وغير قابلة للتجديد، تنتهي بنهايتها دون حاجة من المؤجر إلى التنبيه على المستأجر بأي إجراء أو إنذار، على أن يعتبر العقد منتهيًا بنهاية مدته، وتُعد المستأجر غاصبًا للعين في حالة بقائه بالعين بعد نهاية مدته ما لم يحرر عقد جديد مكتوب.',
-    c4:'الأجرة المتفق عليها هي مبلغ {{الإيجار}} جنيه مصري ({{الإيجار بالحروف}} جنيه مصري) شهريًا، يلتزم المستأجر بدفعها مقدمًا ليد المؤجر {{موعد الدفع}}، وقد اتفق الطرفان على أنه اعتبارًا من {{تاريخ الزيادة}} تزاد القيمة الإيجارية بمبلغ {{الزيادة}} جنيه ({{الزيادة بالحروف}} جنيه مصري) لتصبح القيمة الإيجارية اعتبارًا من {{تاريخ الزيادة}} مبلغ {{الإيجار بعد الزيادة}} جنيه مصري ({{الإيجار بعد الزيادة بالحروف}} جنيه مصري).{{#التأمين}} وقد دفع الطرف الثاني للمؤجر مبلغ {{التأمين}} جنيه مصري ({{التأمين بالحروف}} جنيه مصري) كتأمين مسترد يرد له عند تسليم العين خالية من أي تلف أو مستحقات.{{/التأمين}}',
+    c4:'الأجرة المتفق عليها هي مبلغ {{الإيجار}} جنيه مصري ({{الإيجار بالحروف}} جنيه مصري) شهريًا، يلتزم المستأجر بدفعها مقدمًا ليد المؤجر {{موعد الدفع}}، وقد اتفق الطرفان على أنه اعتبارًا من {{تاريخ الزيادة}} تزاد القيمة الإيجارية بمبلغ {{الزيادة}} جنيه ({{الزيادة بالحروف}} جنيه مصري) لتصبح مبلغ {{الإيجار بعد الزيادة}} جنيه مصري ({{الإيجار بعد الزيادة بالحروف}} جنيه مصري).{{#التأمين}} وقد دفع الطرف الثاني للمؤجر مبلغ {{التأمين}} جنيه مصري ({{التأمين بالحروف}} جنيه مصري) كتأمين مسترد يرد له عند تسليم العين خالية من أي تلف أو مستحقات.{{/التأمين}}',
     c5:'إذا تأخر المستأجر عن دفع الإيجار في المواعيد المحددة لمدة شهرين، يعتبر هذا العقد مفسوخًا من تلقاء نفسه دون الحاجة إلى تنبيه أو إنذار أو اللجوء للقضاء للحصول على حكم قضائي، مع احتفاظ المالك بالحق في إلزام المستأجر بدفع الأجرة المتأخرة والمصاريف، وقد قبل المستأجر بهذه الشروط، وتعتبر يد المستأجر على العين المؤجرة اعتبارًا من تحقق الشرط الفاسخ هذا بدون سند قانوني، ويلتزم بدفع مبلغ ٣٠٠٠ جنيه (ثلاثة آلاف جنيه) يوميًا مقابل انتفاعه بالوحدة المؤجرة عن كل يوم لحين تسليم العين المؤجرة للمالك اتفاقًا أو قضاءً.',
     c6:'اتفق الطرفان على أنه في حالة مغادرة الطرف الثاني (المستأجر) البلاد أو غيابه عن الوحدة المؤجرة نهائيًا بعد انقضاء مدة العقد، يحق للطرف الأول (المؤجر) استرداد الوحدة المؤجرة دون الحاجة إلى اللجوء إلى تنبيه أو إنذار أو اللجوء للقضاء، ويعتبر هذا بمثابة موافقة كتابية من الطرف الثاني (المستأجر) على ذلك.',
     c7:'لا يجوز للطرف الثاني (المستأجر) أن يستعمل الوحدة المؤجرة بما يتنافى مع القوانين واللوائح المعمول بها، كذلك لا يجوز تأجير العين من الباطن أو التنازل عن عقد الإيجار هذا للغير، وفي حالة التأجير من الباطن أو التنازل عن عقد الإيجار يكون عقد الإيجار هذا مفسوخًا من تلقاء نفسه دون الحاجة إلى تنبيه أو إنذار أو اللجوء للقضاء.',
