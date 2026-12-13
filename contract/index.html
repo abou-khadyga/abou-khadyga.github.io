@@ -66,6 +66,11 @@ body.preview #docwrap{display:block}
 #doc .psig .ln span{position:absolute;bottom:1px;inset-inline-start:0;font-size:11.5px;color:#555}
 #doc .psig .lbl{margin:1mm 0 0;font-size:12px;color:#444;text-align:center}
 #doc .pbody h4{margin:8px 0 3px;font-size:19px;font-weight:700;text-align:center}
+#doc .sigsbig{margin:10mm 0 6mm;display:grid;grid-template-columns:1fr 1fr;gap:18mm}
+#doc .sigsbig .who{margin:0;font-size:17.5px;font-weight:700}
+#doc .sigsbig .nm{margin:0 0 3mm;font-size:16.5px}
+#doc .sigsbig .ln{height:22mm;border-bottom:1.4px solid #333;position:relative}
+#doc .sigsbig .ln span{position:absolute;bottom:2px;inset-inline-start:0;font-size:13px;color:#555}
 #doc .pbody>*:first-child{margin-top:0}
 #doc .mbx{display:flow-root}
 @media screen and (max-width:820px){#doc{zoom:.72}#docwrap{padding:6px 4px 30px}}
@@ -91,15 +96,15 @@ body.preview #docwrap{display:block}
 #doc .sigs div{border-top:1px solid #999;padding-top:10px;font-size:17px;line-height:2.1}
 #doc .sigs .who{font-weight:700;text-align:center;margin-bottom:6px}
 #doc .foot{margin-top:16px;text-align:center;font-size:14px;color:#555;border-top:1px solid #ccc;padding-top:6px}
-#doc .coverpage{padding:0}
-#doc .coverpage .frame{border:3px solid #000;padding:6px;min-height:283mm;margin:7mm}
-#doc .frame2{border:1px solid #000;min-height:234mm;display:flex;flex-direction:column;align-items:center;padding:12mm 8mm 10mm}
+#doc .coverpage{padding:12mm;display:flex}
+#doc .coverpage .frame{border:3px solid #000;padding:16mm 12mm;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#doc .frame2{display:none}
 #doc .bas{width:74%;max-width:125mm;margin:0 auto;display:block}
-#doc .tbox{margin-top:24mm;background:linear-gradient(#f4f4f4,#c9c9c9);border:1px solid #8d8d8d;padding:12px 30px;text-align:center;min-width:116mm}
+#doc .tbox{margin-top:18mm;background:linear-gradient(#f4f4f4,#c9c9c9);border:1px solid #8d8d8d;padding:12px 30px;text-align:center;min-width:116mm}
 #doc .tbox .ct1{font-size:30px;font-weight:700;margin:0 0 6px;text-align:center}
 #doc .tbox .ct2{font-size:17px;margin:0;text-align:center}
-#doc .clines{margin-top:16mm;width:100%;padding:0 4mm}
-#doc .clines p{font-size:20px;line-height:1.55;margin:0 0 10px;text-align:right;border:0;padding:0}
+#doc .clines{margin-top:14mm;width:100%;padding:0 4mm}
+#doc .clines p{font-size:20px;line-height:1.55;margin:0 0 10px;text-align:center;border:0;padding:0}
 .pbar{display:none;position:sticky;top:0;z-index:30;background:#2f4a2f;color:#fff;padding:9px 12px}
 body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .pbar button{border:1px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:10px;font:inherit;font-size:13.5px;padding:9px 14px;cursor:pointer}
@@ -114,9 +119,9 @@ body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space
   #doc .t1{font-size:27px}
   #doc .dc{margin-top:8px;background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
   #doc .dc h4{font-size:18px}
-  #doc .coverpage .frame{min-height:283mm;padding:5px}
-  #doc .frame2{min-height:236mm;padding:10mm 7mm 8mm}
-  #doc .tbox{margin-top:22mm;padding:10px 26px}
+  #doc .coverpage .frame{min-height:0;padding:14mm 10mm}
+  #doc .frame2{display:none}
+  #doc .tbox{margin-top:16mm;padding:10px 26px}
   #doc .tbox .ct1{font-size:28px}
   #doc .tbox .ct2{font-size:16px}
 }
@@ -452,20 +457,27 @@ function sigBlock(){
    +'<div><p class="who">طرف ثاني – مستأجر</p><p class="nm">الاسم: '+esc(d.lesseeName)+'</p><div class="ln"><span>التوقيع</span></div></div>'
    +'</div>';
 }
+function bigSigBlock(){
+  var d=S.d;
+  return '<div class="sigsbig">'
+   +'<div><p class="who">الطرف الأول – المؤجر</p><p class="nm">الاسم: '+esc(d.lessorName)+'</p><div class="ln"><span>التوقيع</span></div></div>'
+   +'<div><p class="who">الطرف الثاني – المستأجر</p><p class="nm">الاسم: '+esc(d.lesseeName)+'</p><div class="ln"><span>التوقيع</span></div></div>'
+   +'</div>';
+}
 function buildDoc(){
   syncPages();
   var d=S.d, v=values(), months=monthsBetween(d.fromDate,d.toDate);
   var title='عقد إيجار '+TYPES[S.type].label;
   var extraLines=String(d.extra||'').split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
   var docEl=document.getElementById('doc');
-  var coverInner='<div class="frame"><div class="frame2">'
+  var coverInner='<div class="frame">'
     +'<img class="bas" src="'+BASMALA+'" alt="بسم الله الرحمن الرحيم">'
     +'<div class="tbox"><p class="ct1">'+esc(title)+'</p><p class="ct2">طبقًا لأحكام القانون ٤ لسنة ١٩٩٦</p><p class="ct2">المعدل بالقانون ١٦٥ لسنة ٢٠٢٥</p></div>'
     +'<div class="clines">'
       +'<p><b>المـــــؤجـــــر</b> : '+esc(d.lessorName)+'</p>'
       +'<p><b>المستــــاجــــر</b> : '+esc(d.lesseeName)+'</p>'
       +'<p><b>العين المــؤجــرة</b> : '+esc(TYPES[S.type].label)+' – '+esc(d.propAddr)+'</p>'
-    +'</div></div></div>';
+    +'</div></div>';
   var B=[];
   B.push('<p class="t1">'+esc(title)+'</p>');
   B.push('<p class="t2">طبقًا لأحكام القانون رقم ٤ لسنة ١٩٩٦ المعدل بالقانون رقم ١٦٥ لسنة ٢٠٢٥</p>');
@@ -491,6 +503,7 @@ function buildDoc(){
     B.push('<h4 class="ch">بنود إضافية</h4>');
     extraLines.forEach(function(l){ B.push('<p>'+pf(esc(render(l,v)))+'</p>'); });
   }
+  B.push(bigSigBlock());
   B.push('<p class="foot">'+esc(title)+' — '+esc(durWord(months)||'')+' — '+esc(arDate(d.fromDate))+' حتى '+esc(arDate(d.toDate))+'</p>');
   var blocks=[];
   for(var i=0;i<B.length;i++){
@@ -512,20 +525,31 @@ function buildDoc(){
     pbody.innerHTML='<div class="mbx">'+b+'</div>';
     return pbody.firstElementChild.getBoundingClientRect().height;
   });
+  var items=blocks.map(function(b,i){ return {html:b, h:heights[i]}; });
+  var psigH=psig.getBoundingClientRect().height+parseFloat(getComputedStyle(psig).marginTop||0);
+  var Hlast=H+psigH;
   var pages=[], acc=[], accH=0;
-  for(var i=0;i<blocks.length;i++){
-    var hh=heights[i];
+  for(var i=0;i<items.length;i++){
+    var hh=items[i].h;
     if(acc.length && accH+hh>H-2){ pages.push(acc); acc=[]; accH=0; }
-    acc.push(blocks[i]); accH+=hh;
+    acc.push(items[i]); accH+=hh;
   }
   if(acc.length) pages.push(acc);
+  function sumH(pg){ return pg.reduce(function(a,b){ return a+b.h; },0); }
+  while(pages.length>1){
+    var last=pages[pages.length-1], prev=pages[pages.length-2];
+    if(sumH(prev)+sumH(last)<=Hlast-2){ pages.splice(pages.length-2,2,prev.concat(last)); }
+    else break;
+  }
   docEl.removeChild(probe);
   if(wasHidden){ wrap.style.display=''; wrap.style.visibility=''; wrap.style.position=''; wrap.style.left=''; wrap.style.top=''; }
-  pages.forEach(function(pg){
+  pages.forEach(function(pg,pi){
     var el=document.createElement('div'); el.className='page';
-    var b=document.createElement('div'); b.className='pbody'; b.innerHTML=pg.join('');
+    var b=document.createElement('div'); b.className='pbody'; b.innerHTML=pg.map(function(it){return it.html;}).join('');
     el.appendChild(b);
-    var sg=document.createElement('div'); sg.innerHTML=sigBlock(); el.appendChild(sg.firstChild);
+    if(pi<pages.length-1){
+      var sg=document.createElement('div'); sg.innerHTML=sigBlock(); el.appendChild(sg.firstChild);
+    }
     docEl.appendChild(el);
   });
   if(S.img.front||S.img.back){
