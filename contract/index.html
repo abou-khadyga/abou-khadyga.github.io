@@ -170,7 +170,7 @@ function sharedData(){
     propAddr:'شدموه – إطسا – الفيوم – شارع أبوبكر الصديق – مركز إطسا – محافظة الفيوم', propActivity:'معرض للسيراميك', propArea:'',
     fromDate:'2026-04-01', toDate:'2028-03-31',
     rent:'1800', payWhen:'أول كل شهر', incAmount:'200', incFrom:'2027-04-01',
-    deposit:'', extra:'', signDate:'2026-03-29', pages:'أربع'
+    deposit:'', extra:'', signDate:'2026-03-29', pages:'أربع', lesseePhone:'', unitName:''
   };
 }
 function shopClauses(){
@@ -247,7 +247,7 @@ function values(){
   return {
     'اسم المؤجر':d.lessorName,'رقم المؤجر':ad(d.lessorId),'إقامة المؤجر':d.lessorAddr,'ديانة المؤجر':d.lessorRel,'جنسية المؤجر':d.lessorNat,
     'اسم المستأجر':d.lesseeName,'رقم المستأجر':ad(d.lesseeId),'إقامة المستأجر':d.lesseeAddr,'ديانة المستأجر':d.lesseeRel,'جنسية المستأجر':d.lesseeNat,
-    'نوع العين':TYPES[S.type].noun,'العنوان':d.propAddr,'النشاط':d.propActivity,'المساحة':d.propArea?ad(d.propArea):'',
+    'نوع العين':TYPES[S.type].noun,'العنوان':d.propAddr,'النشاط':d.propActivity||d.unitName||'','اسم الوحدة':d.unitName||'','تليفون المستأجر':d.lesseePhone||'','المساحة':d.propArea?ad(d.propArea):'',
     'ملحقات':S.type==='house'?', وما يتبعه من أفنية أو سطح إن وجد':'',
     'المدة':durWord(months),'من':arDate(d.fromDate),'إلى':arDate(d.toDate),
     'الإيجار':fmt(rent),'الإيجار بالحروف':taf(rent),'موعد الدفع':d.payWhen,
@@ -282,7 +282,7 @@ function field(k,label,opts){
 }
 function buildForm(){
   var d=S.d, months=monthsBetween(d.fromDate,d.toDate), rent=num(d.rent), inc=num(d.incAmount);
-  var chips=['اسم المؤجر','اسم المستأجر','رقم المؤجر','رقم المستأجر','إقامة المؤجر','إقامة المستأجر','نوع العين','العنوان','النشاط','المساحة','المدة','من','إلى','الإيجار','الإيجار بالحروف','موعد الدفع','الزيادة','الزيادة بالحروف','تاريخ الزيادة','الإيجار بعد الزيادة','الإيجار بعد الزيادة بالحروف','التأمين','التأمين بالحروف','تاريخ العقد','اليوم','عدد الصفحات'];
+  var chips=['اسم المؤجر','اسم المستأجر','رقم المؤجر','رقم المستأجر','إقامة المؤجر','إقامة المستأجر','نوع العين','العنوان','النشاط','المساحة','المدة','من','إلى','الإيجار','الإيجار بالحروف','موعد الدفع','الزيادة','الزيادة بالحروف','تاريخ الزيادة','الإيجار بعد الزيادة','الإيجار بعد الزيادة بالحروف','التأمين','التأمين بالحروف','تاريخ العقد','اليوم','عدد الصفحات','اسم الوحدة','تليفون المستأجر'];
   var chipHtml='<div class="chips">'+chips.map(function(c){ return '<button type="button" class="chip" data-tok="'+esc(c)+'">'+esc(c)+'</button>'; }).join('')+'</div>';
   var typesHtml='<div class="types">'+['shop','flat','house'].map(function(t){
     return '<button type="button" class="tbtn" data-type="'+t+'" aria-pressed="'+(S.type===t?'true':'false')+'">'+esc(TYPES[t].label)+'</button>';
@@ -305,10 +305,12 @@ function buildForm(){
     +field('lesseeName','اسم المستأجر')
     +field('lesseeId','الرقم القومي',{tip:'١٤ رقم'})
     +field('lesseeAddr','محل الإقامة')
+    +field('lesseePhone','رقم التليفون',{tip:'اختياري'})
     +'<div class="two">'+field('lesseeRel','الديانة')+field('lesseeNat','الجنسية')+'</div>'
   +'</div>'
   +'<h2>العين المؤجرة</h2><div class="card">'
     +field('propAddr','العنوان')
+    +field('unitName','اسم الوحدة',{tip:'مثال: محل نجارة'})
     +activityField
     +field('propArea','المساحة (متر)',{type:'number',tip:'لو سيبتها فاضية، جملة المساحة بتتشال من العقد'})
   +'</div>'
@@ -416,7 +418,7 @@ function buildDoc(){
   h+='<p class="party">رقم قومي: <b>'+esc(ad(d.lessorId))+'</b>، ومقيم بـ <b>'+esc(d.lessorAddr)+'</b> ويحمل بطاقة قومية.</p>';
   h+='<p class="party"><b>ثانيًا: الطرف الثاني (مستأجر)</b></p>';
   h+='<p class="party">السيد / <b>'+esc(d.lesseeName)+'</b> — الديانة: '+esc(d.lesseeRel)+' — الجنسية: '+esc(d.lesseeNat)+'.</p>';
-  h+='<p class="party">رقم قومي: <b>'+esc(ad(d.lesseeId))+'</b>، ومقيم بـ <b>'+esc(d.lesseeAddr)+'</b> ويحمل بطاقة قومية.</p>';
+  h+='<p class="party">رقم قومي: <b>'+esc(ad(d.lesseeId))+'</b>، ومقيم بـ <b>'+esc(d.lesseeAddr)+'</b> ويحمل بطاقة قومية'+(d.lesseePhone?' — هاتف: <b>'+esc(d.lesseePhone)+'</b>':'')+'.</p>';
   h+='<p style="margin-top:10px">بعد أن أقر طرفا التعاقد بكامل أهليتهما القانونية وصلاحيتهما للتعاقد، اتفقا على الآتي:</p>';
   var C=cur();
   CLAUSE_KEYS.forEach(function(k,i){
@@ -467,7 +469,24 @@ document.getElementById('pbarClose').addEventListener('click',function(){
   document.body.classList.remove('preview'); window.scrollTo(0,0);
 });
 window.addEventListener('beforeprint',buildDoc);
-load(); buildForm(); buildDoc();
+function latinDigits(v){ return String(v==null?'':v).replace(/[٠-٩]/g,function(c){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); }); }
+function applyParams(){
+  var q; try{ q=new URLSearchParams(location.search); }catch(e){ return false; }
+  var map={tenant:'lesseeName', id:'lesseeId', phone:'lesseePhone', unit:'unitName', building:'propAddr', rent:'rent', area:'propArea'};
+  var changed=false;
+  var t=q.get('type'); if(t && TYPES[t]){ S.type=t; changed=true; }
+  for(var k in map){ var v=q.get(k); if(v!==null && String(v).trim()!==''){ S.d[map[k]]=String(v).trim(); changed=true; } }
+  if(q.get('unit') && S.type==='shop'){ S.d.propActivity=String(q.get('unit')).trim(); }
+  var day=q.get('day');
+  if(day!==null && String(day).trim()!==''){ var dd=latinDigits(String(day).trim()).replace(/[^0-9]/g,''); if(dd) { S.d.payWhen='يوم '+ad(dd)+' من كل شهر'; changed=true; } }
+  var months=q.get('months');
+  if(changed) save();
+  return changed;
+}
+load();
+var _fromLink=applyParams();
+buildForm(); buildDoc();
+if(_fromLink) showMsg('الحقول اتملت من اللينك. كمّل الباقي (المدة، الرقم القومي، التأمين) واطبع.');
 </script>
 </body>
 </html>
