@@ -67,6 +67,14 @@ body.preview #docwrap{display:block}
 #doc .sigs div{border-top:1px solid #999;padding-top:10px;font-size:17px;line-height:2.1}
 #doc .sigs .who{font-weight:700;text-align:center;margin-bottom:6px}
 #doc .foot{margin-top:16px;text-align:center;font-size:14px;color:#555;border-top:1px solid #ccc;padding-top:6px}
+#doc .cover{display:flex;flex-direction:column;justify-content:space-between;min-height:230mm;padding:6mm 0 8mm;break-after:page;page-break-after:always}
+#doc .basmala{text-align:center;font-size:32px;margin:0;padding-top:6mm}
+#doc .tbox{border:2px solid #111;border-radius:8px;padding:22px 10px;text-align:center;margin:0 6mm}
+#doc .tbox .ct1{font-size:31px;font-weight:700;margin:0 0 6px;text-align:center}
+#doc .tbox .ct2{font-size:18px;margin:0;text-align:center}
+#doc .clines{margin:0 4mm}
+#doc .clines p{font-size:20px;margin:0 0 10px;text-align:right;border-bottom:1px dotted #999;padding-bottom:6px}
+#doc .clines span{font-weight:700;display:inline-block;min-width:34mm}
 .pbar{display:none;position:sticky;top:0;z-index:30;background:#2f4a2f;color:#fff;padding:9px 12px}
 body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space-between}
 .pbar button{border:1px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:10px;font:inherit;font-size:13.5px;padding:9px 14px;cursor:pointer}
@@ -80,6 +88,8 @@ body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space
   #doc .t1{font-size:27px}
   #doc .dc{margin-top:8px;background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
   #doc .dc h4{font-size:18px}
+  #doc .cover{min-height:232mm;padding:4mm 0 6mm}
+  #doc .tbox .ct1{font-size:28px}
 }
 </style>
 </head>
@@ -156,7 +166,7 @@ function sharedData(){
     propAddr:'شدموه – إطسا – الفيوم – شارع أبوبكر الصديق – مركز إطسا – محافظة الفيوم', propActivity:'معرض للسيراميك', propArea:'',
     fromDate:'2026-04-01', toDate:'2028-03-31',
     rent:'1800', payWhen:'أول كل شهر', incAmount:'200', incFrom:'2027-04-01',
-    deposit:'', extra:'', signDate:'2026-03-29'
+    deposit:'', extra:'', signDate:'2026-03-29', pages:'أربع'
   };
 }
 function shopClauses(){
@@ -175,7 +185,7 @@ function shopClauses(){
     c11:'جميع ما ينفقه الطرف الثاني (المستأجر) بعد استلام الوحدة المؤجرة من دهانات أو لصق أو ديكور وخلافه لا يلزم المالك بشيء منها، ولا يحق للمستأجر أن يطلب قيمتها عند خروجه منها، بل يكون متبرعًا بها للطرف الأول (المؤجر)، ويترك العين كما استلمها. كما يلتزم المستأجر (الطرف الثاني) بعدم إجراء أي تعديل أو هدم داخل الوحدة موضوع هذا العقد، واستعمالها استعمالًا حسنًا لا يضر بالعقار، ومراعاة كافة أحكام القوانين وحقوق الآخرين بحيث لا يتسبب بإزعاج الجيران.',
     c12:'اتفق الطرفان على أنه في حالة مخالفة الطرف الثاني (المستأجر) لأي بند من بنود هذا العقد، يعتبر العقد مفسوخًا من تلقاء نفسه دون حاجة إلى اللجوء للقضاء، ويلتزم بترك الوحدة المؤجرة فور المطالبة بذلك إذا ثبتت مخالفته، وإلا اعتبرت يده يدًا غاصبة للوحدة المؤجرة.',
     c13:'اتفق الطرفان على أن هذا العقد محرر في ظل أحكام القانون ٤ لسنة ١٩٩٦ الصادر بتاريخ ١٩٩٦/٠١/٣٠، والمعدل بالقانون ١٦٥ لسنة ٢٠٢٥ الصادر بتاريخ ٢٠٢٥/٠٨/٠٤، وأنه خاضع لأحكام القانون المدني.',
-    c14:'تحرر هذا العقد من ثلاث صفحات عبارة عن أربعة عشر بندًا، ومن نسختين أصليتين بيد كل طرف نسخة للعمل بموجبها عند اللزوم.'
+    c14:'تحرر هذا العقد من {{عدد الصفحات}} صفحات عبارة عن أربعة عشر بندًا، ومن نسختين أصليتين بيد كل طرف نسخة للعمل بموجبها عند اللزوم.'
   };
 }
 function resClauses(kind){
@@ -197,7 +207,7 @@ function resClauses(kind){
     c11:'جميع ما ينفقه المستأجر من أعمال دهانات أو تشطيب أو تحسينات بعد استلام العين لا يلزم المؤجر بشيء منها، ولا يحق للمستأجر مطالبة المؤجر بقيمتها عند الخروج، ويلتزم بإعادة العين كما استلمها، ولا يجوز له إجراء تعديلات في الحوائط الحاملة أو المرافق الرئيسية.',
     c12:'اتفق الطرفان على أنه في حالة مخالفة المستأجر لأي بند من بنود هذا العقد ولم يصحح المخالفة خلال خمسة عشر يومًا من تنبيهه كتابيًا، كان للمؤجر طلب فسخ العقد وإخلاء العين بالطرق القانونية، مع احتفاظه بحقه في التعويض إن كان له مقتض.',
     c13:'اتفق الطرفان على أن هذا العقد محرر في ظل أحكام القانون ٤ لسنة ١٩٩٦ الصادر بتاريخ ١٩٩٦/٠١/٣٠، والمعدل بالقانون ١٦٥ لسنة ٢٠٢٥ الصادر بتاريخ ٢٠٢٥/٠٨/٠٤، وأنه خاضع لأحكام القانون المدني، ولا يجوز تعديل بنوده إلا بالكتابة.',
-    c14:'تحرر هذا العقد من ثلاث صفحات عبارة عن أربعة عشر بندًا، ومن نسختين أصليتين بيد كل طرف نسخة للعمل بموجبها عند اللزوم.'
+    c14:'تحرر هذا العقد من {{عدد الصفحات}} صفحات عبارة عن أربعة عشر بندًا، ومن نسختين أصليتين بيد كل طرف نسخة للعمل بموجبها عند اللزوم.'
   };
 }
 var CLAUSE_NAMES=['التمهيد','البند الأول','البند الثاني','البند الثالث','البند الرابع','البند الخامس','البند السادس','البند السابع','البند الثامن','البند التاسع','البند العاشر','البند الحادي عشر','البند الثاني عشر','البند الثالث عشر','البند الرابع عشر'];
@@ -239,7 +249,7 @@ function values(){
     'الزيادة':fmt(inc),'الزيادة بالحروف':taf(inc),'تاريخ الزيادة':arDate(d.incFrom),
     'الإيجار بعد الزيادة':fmt(rent+inc),'الإيجار بعد الزيادة بالحروف':taf(rent+inc),
     'التأمين':d.deposit?fmt(d.deposit):'','التأمين بالحروف':d.deposit?taf(d.deposit):'',
-    'تاريخ العقد':arDate(d.signDate),'اليوم':arDay(d.signDate)
+    'تاريخ العقد':arDate(d.signDate),'اليوم':arDay(d.signDate),'عدد الصفحات':d.pages
   };
 }
 function render(text,v){
@@ -267,7 +277,7 @@ function field(k,label,opts){
 }
 function buildForm(){
   var d=S.d, months=monthsBetween(d.fromDate,d.toDate), rent=num(d.rent), inc=num(d.incAmount);
-  var chips=['اسم المؤجر','اسم المستأجر','رقم المؤجر','رقم المستأجر','إقامة المؤجر','إقامة المستأجر','نوع العين','العنوان','النشاط','المساحة','المدة','من','إلى','الإيجار','الإيجار بالحروف','موعد الدفع','الزيادة','الزيادة بالحروف','تاريخ الزيادة','الإيجار بعد الزيادة','الإيجار بعد الزيادة بالحروف','التأمين','التأمين بالحروف','تاريخ العقد','اليوم'];
+  var chips=['اسم المؤجر','اسم المستأجر','رقم المؤجر','رقم المستأجر','إقامة المؤجر','إقامة المستأجر','نوع العين','العنوان','النشاط','المساحة','المدة','من','إلى','الإيجار','الإيجار بالحروف','موعد الدفع','الزيادة','الزيادة بالحروف','تاريخ الزيادة','الإيجار بعد الزيادة','الإيجار بعد الزيادة بالحروف','التأمين','التأمين بالحروف','تاريخ العقد','اليوم','عدد الصفحات'];
   var chipHtml='<div class="chips">'+chips.map(function(c){ return '<button type="button" class="chip" data-tok="'+esc(c)+'">'+esc(c)+'</button>'; }).join('')+'</div>';
   var typesHtml='<div class="types">'+['shop','flat','house'].map(function(t){
     return '<button type="button" class="tbtn" data-type="'+t+'" aria-pressed="'+(S.type===t?'true':'false')+'">'+esc(TYPES[t].label)+'</button>';
@@ -316,7 +326,7 @@ function buildForm(){
   +'<p class="hint" style="margin:0 0 10px">التمهيد و١٤ بند، كلهم قابلين للتعديل. لو عايز تحط قيمة من الحقول جوه بند: دوس جوه البند الأول، وبعدين افتح «إدراج قيمة» واختار اللي عايزه.</p>'
   +'<details class="tokens"><summary>إدراج قيمة في بند</summary>'+chipHtml+'</details>'
   +clauses
-  +'<h2>تاريخ تحرير العقد</h2><div class="card">'+field('signDate','تاريخ العقد',{type:'date'})+'</div>';
+  +'<h2>تاريخ العقد وعدد الصفحات</h2><div class="card">'+field('signDate','تاريخ العقد',{type:'date'})+field('pages','عدد صفحات العقد',{tip:'بيدخل في البند الرابع عشر'})+'</div>';
   document.getElementById('form').innerHTML=html;
   bindForm();
 }
@@ -382,6 +392,15 @@ function buildDoc(){
   var title='عقد إيجار '+TYPES[S.type].label;
   var extraLines=String(d.extra||'').split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
   var h='';
+  h+='<div class="cover">'
+    +'<p class="basmala">بسم الله الرحمن الرحيم</p>'
+    +'<div class="tbox"><p class="ct1">'+esc(title)+'</p><p class="ct2">طبقًا لأحكام القانون ٤ لسنة ١٩٩٦</p><p class="ct2">المعدل بالقانون ١٦٥ لسنة ٢٠٢٥</p></div>'
+    +'<div class="clines">'
+      +'<p><span>المؤجر</span> : '+esc(d.lessorName)+'</p>'
+      +'<p><span>المستأجر</span> : '+esc(d.lesseeName)+'</p>'
+      +'<p><span>العين المؤجرة</span> : '+esc(TYPES[S.type].label)+' – '+esc(d.propAddr)+'</p>'
+    +'</div>'
+  +'</div>';
   h+='<p class="t1">'+esc(title)+'</p>';
   h+='<p class="t2">طبقًا لأحكام القانون رقم ٤ لسنة ١٩٩٦ المعدل بالقانون رقم ١٦٥ لسنة ٢٠٢٥</p>';
   h+='<hr class="rule">';
