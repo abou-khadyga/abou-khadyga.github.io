@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عقد إيجار إلكتروني</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#2f4a2f">
 <style>
 @font-face{font-family:'Amiri Page';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/amiri-400.woff2') format('woff2')}
@@ -15,6 +16,7 @@ html,body{margin:0}
 body{background:var(--page);color:var(--ink);font-family:'Noto Naskh Arabic','Segoe UI',Tahoma,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 .app{max-width:760px;margin:0 auto;padding:18px 16px calc(126px + env(safe-area-inset-bottom))}
 .head{padding-block-end:14px;border-block-end:2px solid #dfd9c4}
+.backlink{display:inline-block;margin:0 0 12px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--deep);text-decoration:none;font-size:13.5px;font-weight:700}
 h1{margin:0;font-family:'Amiri Page','Amiri','Noto Naskh Arabic',serif;font-weight:700;font-size:clamp(26px,7.4vw,34px);line-height:1.35;color:var(--deep)}
 .sub{margin:6px 0 0;font-size:13.5px;line-height:1.8;color:var(--muted)}
 .hint{margin:10px 0 0;font-size:12.5px;line-height:1.85;color:var(--olive);background:#f2efe4;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
@@ -112,7 +114,7 @@ body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
-  .app,.bar,.pbar,.head,.hint,.tokens{display:none!important}
+  .app,.bar,.pbar,.head,.hint,.tokens,.backlink{display:none!important}
   #docwrap{display:block!important;padding:0!important}
   #doc{box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:none!important;margin:0!important;font-size:19px;line-height:1.72;font-weight:600}
   #doc .page{box-shadow:none!important;border-radius:0!important;margin:0!important;width:210mm;height:297mm}
@@ -130,6 +132,7 @@ body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space
 <body>
 <div class="pbar"><span>معاينة العقد</span><button type="button" id="pbarClose">رجوع للتعديل</button></div>
 <div class="app" id="app">
+  <a class="backlink" href="https://abou-khadyga.github.io/">→ رجوع لكل الأدوات</a>
   <header class="head">
     <h1>عقد إيجار إلكتروني</h1>
     <p class="sub">اختار نوع العقد، املا البيانات، عدّل البنود اللي تحبها، وبعدين اطبع العقد أو حمّله PDF. كل اللي تكتبه بيتحفظ على جهازك لوحده.</p>
@@ -598,9 +601,27 @@ document.getElementById('pbarClose').addEventListener('click',function(){
 });
 window.addEventListener('beforeprint',buildDoc);
 function latinDigits(v){ return String(v==null?'':v).replace(/[٠-٩]/g,function(c){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); }); }
+var HANDOFF_KEY='abo_lease_handoff';
+function readHandoff(){
+  var raw=null;
+  try{ raw=localStorage.getItem(HANDOFF_KEY); }catch(e){ return false; }
+  if(!raw) return false;
+  try{ localStorage.removeItem(HANDOFF_KEY); }catch(e){}
+  var o=null; try{ o=JSON.parse(raw); }catch(e){ return false; }
+  if(!o || o.v!==1 || !o.ts) return false;
+  if((Date.now()-Number(o.ts))>120000) return false;
+  var map={tenant:'lesseeName', unit:'unitName', building:'propAddr', rent:'rent', phone:'lesseePhone'};
+  var changed=false;
+  if(o.type && TYPES[o.type]){ S.type=o.type; changed=true; }
+  for(var k in map){ if(o[k]!=null && String(o[k]).trim()!==''){ S.d[map[k]]=String(o[k]).trim(); changed=true; } }
+  if(o.unit && S.type==='shop'){ S.d.propActivity=String(o.unit).trim(); }
+  if(o.day!=null && String(o.day).trim()!==''){ var dd=latinDigits(String(o.day).trim()).replace(/[^0-9]/g,''); if(dd){ S.d.payWhen='يوم '+ad(dd)+' من كل شهر'; changed=true; } }
+  if(changed) save();
+  return changed;
+}
 function applyParams(){
   var q; try{ q=new URLSearchParams(location.search); }catch(e){ return false; }
-  var map={tenant:'lesseeName', id:'lesseeId', phone:'lesseePhone', unit:'unitName', building:'propAddr', rent:'rent', area:'propArea'};
+  var map={tenant:'lesseeName', phone:'lesseePhone', unit:'unitName', building:'propAddr', rent:'rent', area:'propArea'};
   var changed=false;
   var t=q.get('type'); if(t && TYPES[t]){ S.type=t; changed=true; }
   for(var k in map){ var v=q.get(k); if(v!==null && String(v).trim()!==''){ S.d[map[k]]=String(v).trim(); changed=true; } }
@@ -613,6 +634,8 @@ function applyParams(){
 }
 load();
 var _fromLink=applyParams();
+var _fromHandoff=readHandoff();
+if(location.search && window.history && history.replaceState){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} }
 buildForm(); buildDoc();
 readImgs().then(function(o){ S.img=o; renderThumbs(); buildDoc(); });
 document.getElementById('form').addEventListener('change',function(e){
@@ -622,7 +645,8 @@ document.getElementById('form').addEventListener('change',function(e){
     shrink(t.files[0]).then(function(data){ if(!data){ showMsg('الصورة مش مقروءة، جرّب صورة تانية.'); return; } S.img[k]=data; saveImg(k,data); renderThumbs(); buildDoc(); showMsg('الصورة اتحفظت.'); });
   }
 });
-if(_fromLink) showMsg('الحقول اتملت من اللينك. كمّل الباقي (المدة، الرقم القومي، التأمين) واطبع.');
+if(_fromHandoff) showMsg('الحقول اتملت من نظام الإيجارات. كمّل الباقي (المدة، الرقم القومي، التأمين) واطبع.');
+else if(_fromLink) showMsg('الحقول اتملت من اللينك. كمّل الباقي (المدة، الرقم القومي، التأمين) واطبع.');
 </script>
 </body>
 </html>
