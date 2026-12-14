@@ -610,7 +610,7 @@ function readHandoff(){
   var o=null; try{ o=JSON.parse(raw); }catch(e){ return false; }
   if(!o || o.v!==1 || !o.ts) return false;
   if((Date.now()-Number(o.ts))>120000) return false;
-  var map={tenant:'lesseeName', unit:'unitName', building:'propAddr', rent:'rent', phone:'lesseePhone'};
+  var map={tenant:'lesseeName', unit:'unitName', building:'propAddr', rent:'rent', phone:'lesseePhone', nationalId:'lesseeId', fromDate:'fromDate', toDate:'toDate'};
   var changed=false;
   if(o.type && TYPES[o.type]){ S.type=o.type; changed=true; }
   for(var k in map){ if(o[k]!=null && String(o[k]).trim()!==''){ S.d[map[k]]=String(o[k]).trim(); changed=true; } }
@@ -626,6 +626,10 @@ function applyParams(){
   var t=q.get('type'); if(t && TYPES[t]){ S.type=t; changed=true; }
   for(var k in map){ var v=q.get(k); if(v!==null && String(v).trim()!==''){ S.d[map[k]]=String(v).trim(); changed=true; } }
   if(q.get('unit') && S.type==='shop'){ S.d.propActivity=String(q.get('unit')).trim(); }
+  var _fd=q.get('from'), _td=q.get('to'), _nid=q.get('nid');
+  if(_fd && /^\d{4}-\d{2}-\d{2}$/.test(_fd)){ S.d.fromDate=_fd; changed=true; }
+  if(_td && /^\d{4}-\d{2}-\d{2}$/.test(_td)){ S.d.toDate=_td; changed=true; }
+  if(_nid){ var _nd=String(_nid).replace(/[^0-9]/g,''); if(_nd.length===14){ S.d.lesseeId=_nd; changed=true; } }
   var day=q.get('day');
   if(day!==null && String(day).trim()!==''){ var dd=latinDigits(String(day).trim()).replace(/[^0-9]/g,''); if(dd) { S.d.payWhen='يوم '+ad(dd)+' من كل شهر'; changed=true; } }
   var months=q.get('months');
