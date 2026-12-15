@@ -127,6 +127,27 @@ body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space
   #doc .tbox .ct1{font-size:28px}
   #doc .tbox .ct2{font-size:16px}
 }
+
+/* --- معاينة: خانة التوقيعات في آخر صفحة --- */
+#doc .sigzone{margin:9mm 0 5mm;border:1.3px solid #2b2b2b;border-radius:1.6mm;padding:4mm 4mm 4.5mm;background:#fff;break-inside:avoid;page-break-inside:avoid}
+#doc .sigzone-h{margin:0 0 3.4mm;padding:0 0 2mm;text-align:center;font-size:17px;font-weight:700;letter-spacing:.4px;border-bottom:1px solid #cfcfcf}
+#doc .siggrid{display:grid;grid-template-columns:1fr .74fr 1fr;gap:3.6mm;align-items:stretch}
+#doc .sigbox{border:1px solid #c2c2c2;background:#fcfcfa;padding:3mm 3mm 2.6mm;display:flex;flex-direction:column;min-height:58mm}
+#doc .sigbox .who{margin:0 0 2mm;font-size:14.5px;font-weight:700;text-align:center}
+#doc .sigbox .nm{margin:0;font-size:13px;line-height:1.55;text-align:center;color:#222}
+#doc .sigbox .nm .lbl{color:#555;font-weight:400}
+#doc .sigbox .ln{margin-top:auto;height:22mm;border-bottom:1.3px solid #333;position:relative}
+#doc .sigbox .ln span{position:absolute;bottom:1px;inset-inline-start:0;font-size:11px;color:#666}
+#doc .sigbox .dt{display:flex;align-items:baseline;gap:2mm;margin:4mm 0 0;font-size:11.5px;color:#333}
+#doc .sigbox .dt .dl{white-space:nowrap}
+#doc .sigbox .dt .dtl{flex:1 1 auto;border-bottom:1px dotted #777;height:0}
+#doc .wbox{border:1px dashed #b0b0b0;background:#fffef9;padding:3mm;display:flex;flex-direction:column}
+#doc .wbox .who{margin:0 0 2mm;font-size:14px;font-weight:700;text-align:center;color:#333}
+#doc .witem{display:flex;flex-direction:column;justify-content:space-between;flex:1 1 auto}
+#doc .witem+.witem{margin-top:4mm}
+#doc .wl{font-size:11px;color:#444}
+#doc .wline{display:block;border-bottom:1.1px solid #666;height:0}
+@media screen{#doc{zoom:1!important}}
 </style>
 </head>
 <body>
@@ -462,10 +483,27 @@ function sigBlock(){
 }
 function bigSigBlock(){
   var d=S.d;
-  return '<div class="sigsbig">'
-   +'<div><p class="who">الطرف الأول – المؤجر</p><p class="nm">الاسم: '+esc(d.lessorName)+'</p><div class="ln"><span>التوقيع</span></div></div>'
-   +'<div><p class="who">الطرف الثاني – المستأجر</p><p class="nm">الاسم: '+esc(d.lesseeName)+'</p><div class="ln"><span>التوقيع</span></div></div>'
-   +'</div>';
+  return '<div class="sigzone">'
+   +'<p class="sigzone-h">التوقيعات</p>'
+   +'<div class="siggrid">'
+     +'<div class="sigbox">'
+       +'<p class="who">الطرف الأول (المؤجر)</p>'
+       +'<p class="nm"><span class="lbl">الاسم:</span> <b>'+esc(d.lessorName)+'</b></p>'
+       +'<div class="ln"><span>التوقيع</span></div>'
+       +'<p class="dt"><span class="dl">التاريخ</span><span class="dtl"></span></p>'
+     +'</div>'
+     +'<div class="wbox">'
+       +'<p class="who">الشهود</p>'
+       +'<div class="witem"><span class="wl">الشاهد الأول</span><span class="wline"></span></div>'
+       +'<div class="witem"><span class="wl">الشاهد الثاني</span><span class="wline"></span></div>'
+     +'</div>'
+     +'<div class="sigbox">'
+       +'<p class="who">الطرف الثاني (المستأجر)</p>'
+       +'<p class="nm"><span class="lbl">الاسم:</span> <b>'+esc(d.lesseeName)+'</b></p>'
+       +'<div class="ln"><span>التوقيع</span></div>'
+       +'<p class="dt"><span class="dl">التاريخ</span><span class="dtl"></span></p>'
+     +'</div>'
+   +'</div></div>';
 }
 function buildDoc(){
   syncPages();
@@ -653,4 +691,4 @@ if(_fromHandoff) showMsg('الحقول اتملت من نظام الإيجارا
 else if(_fromLink) showMsg('الحقول اتملت من اللينك. كمّل الباقي (المدة، الرقم القومي، التأمين) واطبع.');
 </script>
 </body>
-</html>
+  </html>
