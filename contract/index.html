@@ -97,7 +97,7 @@ body.preview #docwrap{display:block}
 #doc .sigs{display:none}
 #doc .sigs div{border-top:1px solid #999;padding-top:10px;font-size:17px;line-height:2.1}
 #doc .sigs .who{font-weight:700;text-align:center;margin-bottom:6px}
-#doc .foot{margin-top:12px;text-align:center;font-size:14px;color:#555;border-top:1px solid #ccc;padding-top:6px}
+#doc .foot{margin-top:8px;text-align:center;font-size:14px;color:#555;border-top:1px solid #ccc;padding-top:6px}
 #doc .coverpage{padding:12mm;display:flex}
 #doc .coverpage .frame{border:3px solid #000;padding:16mm 12mm;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #doc .frame2{display:none}
@@ -129,16 +129,16 @@ body.preview .pbar{display:flex;gap:8px;align-items:center;justify-content:space
 }
 
 /* --- معاينة: خانة التوقيعات في آخر صفحة --- */
-#doc .sigzone{margin:6mm 0 3mm;border:1.3px solid #2b2b2b;border-radius:1.6mm;padding:3.2mm 3.4mm 3.2mm;background:#fff;break-inside:avoid;page-break-inside:avoid}
+#doc .sigzone{margin:4.5mm 0 2.5mm;border:1.3px solid #2b2b2b;border-radius:1.6mm;padding:2.8mm 3.2mm 2.8mm;background:#fff;break-inside:avoid;page-break-inside:avoid}
 #doc .sigzone-h{margin:0 0 2.6mm;padding:0 0 1.6mm;text-align:center;font-size:17px;font-weight:700;letter-spacing:.4px;border-bottom:1px solid #cfcfcf}
 #doc .siggrid{display:grid;grid-template-columns:1fr .74fr 1fr;gap:3.6mm;align-items:stretch}
-#doc .sigbox{border:1px solid #c2c2c2;background:#fcfcfa;padding:2.6mm 2.8mm 2.4mm;display:flex;flex-direction:column;min-height:52mm}
+#doc .sigbox{border:1px solid #c2c2c2;background:#fcfcfa;padding:2.4mm 2.6mm 2.2mm;display:flex;flex-direction:column;min-height:46mm}
 #doc .sigbox .who{margin:0 0 2mm;font-size:14.5px;font-weight:700;text-align:center}
 #doc .sigbox .nm{margin:0;font-size:13px;line-height:1.55;text-align:center;color:#222}
 #doc .sigbox .nm .lbl{color:#555;font-weight:400}
-#doc .sigbox .ln{margin-top:auto;height:20mm;border-bottom:1.3px solid #333;position:relative}
+#doc .sigbox .ln{margin-top:auto;height:17.5mm;border-bottom:1.3px solid #333;position:relative}
 #doc .sigbox .ln span{position:absolute;bottom:1px;inset-inline-start:0;font-size:11px;color:#666}
-#doc .sigbox .dt{display:flex;align-items:baseline;gap:2mm;margin:3mm 0 0;font-size:11.5px;color:#333}
+#doc .sigbox .dt{display:flex;align-items:baseline;gap:2mm;margin:2.5mm 0 0;font-size:11.5px;color:#333}
 #doc .sigbox .dt .dl{white-space:nowrap}
 #doc .sigbox .dt .dtl{flex:1 1 auto;border-bottom:1px dotted #777;height:0}
 #doc .wbox{border:1px dashed #b0b0b0;background:#fffef9;padding:2.6mm;display:flex;flex-direction:column}
@@ -576,9 +576,17 @@ function buildDoc(){
   }
   if(acc.length) pages.push(acc);
   function sumH(pg){ return pg.reduce(function(a,b){ return a+b.h; },0); }
+  function combinedH(list){
+    pbody.style.height='auto'; pbody.style.flex='0 0 auto'; pbody.style.display='flow-root'; pbody.style.overflow='visible';
+    pbody.innerHTML=list.map(function(it){ return it.html; }).join('');
+    var h=pbody.getBoundingClientRect().height;
+    pbody.style.height=''; pbody.style.flex=''; pbody.style.display=''; pbody.style.overflow='';
+    return h;
+  }
   while(pages.length>1){
     var last=pages[pages.length-1], prev=pages[pages.length-2];
-    if(sumH(prev)+sumH(last)<=Hlast-2){ pages.splice(pages.length-2,2,prev.concat(last)); }
+    var joined=prev.concat(last);
+    if(combinedH(joined)<=Hlast-2){ pages.splice(pages.length-2,2,joined); }
     else break;
   }
   docEl.removeChild(probe);
