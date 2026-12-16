@@ -361,6 +361,12 @@ function buildForm(){
   }).join('');
   var activityField=(S.type==='shop')?field('propActivity','النشاط',{ph:'مثال: معرض للسيراميك'}):'';
   var html=''
+  +'<h2>تاريخ العقد</h2><div class="card">'
+    +field('signDate','تاريخ العقد',{type:'date'})
+    +'<p class="tip" style="font-size:12px;color:var(--olive);line-height:1.9;margin:6px 0 0">ده التاريخ اللي بيتكتب في أول العقد. غيّره لأي يوم تحبه، ولو عايز تسيبه فاضي دوس «مسح التاريخ».</p>'
+    +'<p class="calc" id="signLine"></p>'
+    +'<button type="button" id="clearSign" style="border:1px solid #e0c9c9;background:#fdf3f3;color:#8a2b2b;border-radius:9px;padding:6px 12px;font:inherit;font-size:12.5px;margin-block-start:8px;cursor:pointer">مسح التاريخ</button>'
+  +'</div>'
   +'<h2>نوع العقد</h2><div class="card">'+typesHtml
     +'<p class="calc" id="typeNote">'+esc(typeNote())+'</p></div>'
   +'<h2>بيانات المؤجر</h2><div class="card">'
@@ -409,9 +415,9 @@ function buildForm(){
   +'<p class="hint" style="margin:0 0 10px">التمهيد و١٤ بند، كلهم قابلين للتعديل. لو عايز تحط قيمة من الحقول جوه بند: دوس جوه البند الأول، وبعدين افتح «إدراج قيمة» واختار اللي عايزه.</p>'
   +'<details class="tokens"><summary>إدراج قيمة في بند</summary>'+chipHtml+'</details>'
   +clauses
-  +'<h2>تاريخ العقد وعدد الصفحات</h2><div class="card">'+field('signDate','تاريخ العقد',{type:'date'})+field('pages','عدد صفحات العقد',{tip:'بيدخل في البند الرابع عشر'})+'</div>';
+  +'<h2>عدد الصفحات</h2><div class="card">'+field('pages','عدد صفحات العقد',{tip:'بيدخل في البند الرابع عشر'})+'</div>';
   document.getElementById('form').innerHTML=html;
-  bindForm();
+  bindForm(); refreshCalc();
 }
 function typeNote(){
   if(S.type==='shop') return 'بنود المحل التجاري، بنص عقد محل السيراميك الأصلي بعد تصحيح الاستخراج.';
@@ -431,6 +437,7 @@ function bindForm(){
       S.d[t.dataset.k]=t.value;
       if(t.dataset.k==='fromDate'){ var auto=addYear(t.value); if(auto){ S.d.incFrom=auto; var f=document.getElementById('f_incFrom'); if(f) f.value=auto; } }
       save(); refreshCalc();
+      if(t.dataset.k==='signDate' && document.body.classList.contains('preview')) buildDoc();
     }
   });
   form.addEventListener('click',function(e){
@@ -441,6 +448,7 @@ function bindForm(){
       cur()[k]=dc[k]; save(); var ta=form.querySelector('textarea[data-cl="'+k+'"]'); if(ta) ta.value=dc[k];
       return;
     }
+    if(b.id==='clearSign'){ S.d.signDate=''; save(); var sd=document.getElementById('f_signDate'); if(sd) sd.value=''; refreshCalc(); if(document.body.classList.contains('preview')) buildDoc(); return; }
     if(b.classList.contains('delimg')){ var w=b.dataset.del; S.img[w]=''; saveImg(w,''); renderThumbs(); buildDoc(); showMsg('الصورة اتشالت.'); return; }
     if(b.classList.contains('chip')){
       var tok='{{'+b.dataset.tok+'}}';
@@ -464,6 +472,8 @@ function switchType(t){
 }
 function refreshCalc(){
   var months=monthsBetween(S.d.fromDate,S.d.toDate), rent=num(S.d.rent), inc=num(S.d.incAmount);
+  var sl=document.getElementById('signLine');
+  if(sl) sl.innerHTML='أول العقد: إنه في يوم <b>'+esc(arDay(S.d.signDate)||'................')+'</b> الموافق <b>'+esc(arDate(S.d.signDate)||'................')+'</b>';
   var a=document.getElementById('calcDur'), b=document.getElementById('calcInc');
   if(a) a.innerHTML='المدة: <b>'+esc(durWord(months)||'—')+'</b>';
   if(b) b.innerHTML='الإيجار بعد الزيادة: <b>'+fmt(rent+inc)+' جنيه</b> · بالحروف: <b>'+esc(taf(rent+inc))+'</b>';
@@ -523,7 +533,7 @@ function buildDoc(){
   B.push('<p class="t2">طبقًا لأحكام القانون رقم ٤ لسنة ١٩٩٦ المعدل بالقانون رقم ١٦٥ لسنة ٢٠٢٥</p>');
   B.push('<hr class="rule">');
   B.push('<p class="lead">عقــــد إيجــــار</p>');
-  B.push('<p style="text-align:center;margin:0 0 2px">إنه في يوم <b>'+esc(arDay(d.signDate)||'—')+'</b> الموافق <b>'+esc(arDate(d.signDate)||'—')+'</b>، حرر هذا العقد بين كل من:</p>');
+  B.push('<p style="text-align:center;margin:0 0 2px">إنه في يوم <b>'+esc(arDay(d.signDate)||'................')+'</b> الموافق <b>'+esc(arDate(d.signDate)||'................')+'</b>، حرر هذا العقد بين كل من:</p>');
   B.push('<p class="party"><b>أولا: الطرف الأول '+pf('(مؤجر)')+'</b></p>');
   B.push('<p class="party">السيد / <b>'+esc(d.lessorName)+'</b> — الديانة: '+esc(d.lessorRel)+' — الجنسية: '+esc(d.lessorNat)+'.</p>');
   B.push('<p class="party">رقم قومي: <b>'+esc(ad(d.lessorId))+'</b>، ومقيم بـ <b>'+esc(d.lessorAddr)+'</b> ويحمل بطاقة قومية.</p>');
